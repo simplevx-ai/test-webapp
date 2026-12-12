@@ -1,4 +1,4 @@
-"""쉬운 생활 계산기 아이콘 — 파랑 그라데이션 + 흰 계산기. 사용: python make_icon.py"""
+"""테스트웹앱 프로그램 아이콘 — 파랑 그라데이션 + 흰 계산기. 사용: python make_icon.py"""
 import os
 from PIL import Image, ImageDraw
 

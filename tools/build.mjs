@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const BASE = 'https://simplevx-ai.github.io/easy-calc/';
+const BASE = 'https://simplevx-ai.github.io/test-webapp/';
 const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 
 // common.js 에서 TOOLS 목록 읽기
@@ -52,15 +52,15 @@ const files = [];
   }
 })('');
 files.sort();
-const sw = `// 쉬운 생활 계산기 — 화면 파일을 폰에 저장해 인터넷 없이도 열리게 한다. (tools/build.mjs 가 만듦, 직접 고치지 말 것)
-const CACHE = 'easy-calc-v${ver}';
+const sw = `// 테스트웹앱 프로그램 — 화면 파일을 폰에 저장해 인터넷 없이도 열리게 한다. (tools/build.mjs 가 만듦, 직접 고치지 말 것)
+const CACHE = 'test-webapp-v${ver}';
 const FILES = ['./', ${files.map((f) => `'${f}'`).join(', ')}];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((f) => c.add(f).catch(() => {})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('easy-calc-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('test-webapp-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;

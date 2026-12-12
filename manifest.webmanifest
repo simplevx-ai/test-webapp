@@ -1,8 +1,8 @@
 {
-  "id": "./?app=easy-calc",
-  "name": "쉬운 생활 계산기",
-  "short_name": "생활 계산기",
-  "description": "연봉 실수령액·퇴직금·대출 이자·평수·디데이·글자수 세기 등 생활 계산기 30개를 한곳에",
+  "id": "./?app=test-webapp",
+  "name": "테스트웹앱 프로그램",
+  "short_name": "테스트웹앱",
+  "description": "연봉 실수령액·퇴직금·대출 이자·평수·디데이·글자수 세기 등 생활 도구 30개를 한곳에",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
