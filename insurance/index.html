@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4대보험 계산기 (2026년 요율) - 근로자·사업주 부담금 | 쉬운 생활 계산기</title>
+<meta name="description" content="월급만 넣으면 국민연금·건강보험·장기요양·고용보험의 근로자 몫과 회사 몫을 바로 계산합니다. 2026년 요율과 2027년 바뀌는 요율, 국민연금 상·하한 반영.">
+<link rel="canonical" href="https://simplevx-ai.github.io/easy-calc/insurance/">
+<meta property="og:title" content="4대보험 계산기 (2026년 요율)">
+<meta property="og:description" content="월급을 넣으면 4대보험 근로자 몫·회사 몫을 한눈에 보여 드려요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simplevx-ai.github.io/easy-calc/insurance/">
+<meta property="og:image" content="https://simplevx-ai.github.io/easy-calc/icons/icon-512.png">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../assets/common.css">
+<style>
+  .result td.n { white-space: nowrap; }
+  .ko { color: var(--main); font-weight: 700; font-size: 15px; min-height: 1.4em; margin-top: 4px; }
+  .quick { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .quick .chip { font-size: 14px; padding: 6px 12px; }
+  .sub { margin-top: 6px; font-size: 15px; color: #334155; }
+  tr.sum td { font-weight: 800; border-top: 2px solid #c7d7fe; }
+  .seg.col button { flex: 1 1 100%; text-align: left; border-radius: 12px; }
+  .scroll { overflow-x: auto; }
+  .t.sm td, .t.sm th { font-size: 14.5px; padding: 8px 4px; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"월급 300만원이면 4대보험은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 기준, 비과세를 뺀 월급이 300만원이고 회사가 150명 미만이면 근로자 몫은 291,520원(국민연금 142,500원, 건강보험 107,850원, 장기요양 14,170원, 고용보험 27,000원), 회사 몫은 299,020원입니다."}},
+ {"@type":"Question","name":"4대보험은 근로자와 회사가 반씩 내나요?","acceptedAnswer":{"@type":"Answer","text":"국민연금·건강보험·장기요양보험은 반씩 냅니다. 고용보험은 실업급여 몫 0.9%는 같이 내고, 고용안정·직업능력개발 몫(0.25~0.85%)은 회사만 냅니다. 산재보험은 회사가 모두 냅니다."}},
+ {"@type":"Question","name":"국민연금 상한액과 하한액은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 7월부터 2027년 6월까지 기준소득월액 하한은 41만원, 상한은 659만원입니다. 월급이 659만원을 넘어도 659만원에 대해서만 보험료를 냅니다."}},
+ {"@type":"Question","name":"2027년 4대보험 요율은 어떻게 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"국민연금은 9.5%에서 10%로(근로자·회사 5%씩), 장기요양보험은 0.9448%에서 0.9994%로 오릅니다. 건강보험료율은 7.19%로 동결됐습니다. 고용보험료 인상안은 2026년 12월 12일 현재 법령 개정 전입니다."}}
+]}
+</script>
+</head>
+<body data-tool="insurance">
+<main>
+  <h1>🛡️ 4대보험 계산기</h1>
+  <p class="lead">월급을 넣으면 국민연금·건강보험·장기요양·고용보험에서 <b>내 몫</b>과 <b>회사 몫</b>이 얼마인지 바로 보여 드려요. 기준: 2026년 요율.</p>
+
+  <section class="card">
+    <label class="f">기준 연도</label>
+    <div class="seg" id="year"><button type="button" class="on" data-v="2026">2026년</button><button type="button" data-v="2027">2027년 (1월부터)</button></div>
+
+    <label class="f" for="pay">한 달 월급 <span class="hint">세전, 식대 같은 비과세는 빼고</span></label>
+    <div class="unit"><input type="text" id="pay" data-money placeholder="예: 3,000,000" autocomplete="off"><span>원</span></div>
+    <div class="ko" id="payKo"></div>
+    <div class="quick">
+      <button type="button" class="chip" data-set="2156880">최저임금 월급</button>
+      <button type="button" class="chip" data-set="2500000">250만</button>
+      <button type="button" class="chip" data-set="3000000">300만</button>
+      <button type="button" class="chip" data-set="4000000">400만</button>
+      <button type="button" class="chip" data-set="5000000">500만</button>
+    </div>
+
+    <label class="f">회사 직원 수 <span class="hint">회사 몫 고용보험에만 영향</span></label>
+    <div class="seg col" id="size">
+      <button type="button" class="on" data-v="A">150명 미만</button>
+      <button type="button" data-v="B">150명 이상 (우선지원대상기업)</button>
+      <button type="button" data-v="C">150명 이상 1,000명 미만</button>
+      <button type="button" data-v="D">1,000명 이상 · 국가 · 지자체</button>
+    </div>
+
+    <button class="btn" id="go">계산하기</button>
+
+    <div class="result hide" id="out" data-share>
+      <div class="label">한 달에 내 월급에서 빠지는 4대보험 (참고용)</div>
+      <div class="big" id="big">-</div>
+      <div class="sub" id="bigSub"></div>
+      <table class="t"><thead><tr><th>항목</th><th class="n">내 몫</th><th class="n">회사 몫</th></tr></thead><tbody id="detail"></tbody></table>
+      <p class="sub" id="memo"></p>
+      <p class="note">산재보험은 업종마다 요율이 다르고 회사가 모두 내서 여기에는 넣지 않았어요.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>지금 고른 요율</h2>
+    <div class="scroll">
+      <table class="t sm"><thead><tr><th>항목</th><th class="n">전체</th><th class="n">근로자</th><th class="n">회사</th></tr></thead><tbody id="rates"></tbody></table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>계산 방법</h2>
+    <p><b>보험료 = 월급(비과세 뺀 보수월액) × 요율</b>이고, 근로자 몫은 10원 미만을 버려요.</p>
+    <ul>
+      <li><b>국민연금</b>: 월급의 천원 미만을 버린 기준소득월액 × 4.75%. 기준소득월액은 41만원보다 적으면 41만원, 659만원보다 많으면 659만원으로 계산해요 (2026년 7월~2027년 6월).</li>
+      <li><b>건강보험</b>: 월급 × 3.595% (전체 7.19%를 반씩). 회사도 같은 금액을 내요.</li>
+      <li><b>장기요양보험</b>: 내 건강보험료 × (0.9448 ÷ 7.19) ≈ 13.14%.</li>
+      <li><b>고용보험</b>: 근로자 0.9%, 회사는 0.9%에 직원 수에 따라 0.25~0.85%를 더 내요.</li>
+    </ul>
+    <h3>계산 예시 (2026년, 150명 미만 회사)</h3>
+    <p><b>① 월급 250만원</b>: 국민연금 118,750원 + 건강보험 89,870원 + 장기요양 11,800원 + 고용보험 22,500원 = <b>내 몫 242,920원</b>, 회사 몫 249,170원</p>
+    <p><b>② 월급 300만원</b>: 142,500원 + 107,850원 + 14,170원 + 27,000원 = <b>내 몫 291,520원</b>, 회사 몫 299,020원</p>
+    <p><b>③ 월급 700만원</b>: 국민연금은 상한 659만원 기준 313,020원, 건강보험 251,650원, 장기요양 33,060원, 고용보험 63,000원 = <b>내 몫 660,730원</b></p>
+    <p class="hint">위 예시는 4대사회보험 정보연계센터 모의계산(2026년 기준) 결과와 같아요.</p>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>월급 300만원이면 4대보험은 얼마인가요?</summary><p>2026년, 150명 미만 회사 기준으로 내 몫 291,520원, 회사 몫 299,020원이에요. 둘이 합쳐 590,540원을 내요.</p></details>
+    <details><summary>4대보험은 근로자와 회사가 반씩 내나요?</summary><p>국민연금·건강보험·장기요양은 반씩 내요. 고용보험은 실업급여 몫 0.9%만 같이 내고, 고용안정·직업능력개발 몫(0.25~0.85%)은 회사만 내요. 산재보험은 회사가 모두 내요.</p></details>
+    <details><summary>국민연금 상한액과 하한액은 얼마인가요?</summary><p>2026년 7월부터 2027년 6월까지 기준소득월액 하한 41만원, 상한 659만원이에요. 2026년 1~6월은 하한 40만원, 상한 637만원이었어요.</p></details>
+    <details><summary>2027년 4대보험 요율은 어떻게 바뀌나요?</summary><p>국민연금 9.5% → 10%(근로자·회사 5%씩), 장기요양 0.9448% → 0.9994%로 올라요. 건강보험료율은 7.19% 그대로예요. 고용보험료 인상안(근로자 0.9% → 1.0%)은 2026년 12월 12일 현재 법령이 바뀌기 전이라 0.9%로 계산해요.</p></details>
+  </section>
+
+  <section class="card src">
+    <h2>기준과 출처</h2>
+    <ul>
+      <li>국가법령정보센터 — 국민연금법 부칙 제4조 (사업장가입자 2026년 1만분의 475, 2027년 1만분의 500)</li>
+      <li>보건복지부 — 국민연금 기준소득월액 상·하한 (2026. 7.~2027. 6.: 41만원~659만원)</li>
+      <li>국가법령정보센터 — 국민건강보험법 시행령 제44조 (보험료율 1만분의 719)</li>
+      <li>국가법령정보센터 — 노인장기요양보험법 시행령 제4조 (100만분의 9,448)</li>
+      <li>보건복지부 정책브리핑 — 2027년 건강보험료율 7.19% 유지(2026. 9. 8. 건정심), 2027년 장기요양보험료율 0.9994%(2026. 11. 2.)</li>
+      <li>국가법령정보센터 — 고용산재보험료징수법 시행령 제12조 (실업급여 1천분의 18, 고용안정·직업능력개발 1만분의 25·45·65·85)</li>
+      <li>4대사회보험 정보연계센터 — 4대사회보험료 모의계산 (2026년 기준): 끝수 처리와 건강보험료 하한(근로자 10,080원)·상한(근로자 4,591,730원) 확인</li>
+    </ul>
+    <p>2027년 건강보험 상·하한액은 아직 발표 전이라 2026년 값을 썼어요(확인 필요).</p>
+    <p>마지막 확인: 2026-12-12</p>
+  </section>
+</main>
+<script src="../assets/common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

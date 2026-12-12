@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전역일 계산기 (육군·해군·공군·해병대·사회복무요원) - 쉬운 생활 계산기</title>
+<meta name="description" content="입대일만 넣으면 전역일, 남은 날, 복무율을 바로 계산합니다. 육군·해병대 18개월, 해군 20개월, 공군 21개월, 사회복무요원 21개월 — 병무청 안내 기준.">
+<link rel="canonical" href="https://simplevx-ai.github.io/easy-calc/discharge/">
+<meta property="og:title" content="전역일 계산기 (군별 복무기간)">
+<meta property="og:description" content="입대일로 전역일, 남은 날, 복무율을 바로 확인하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simplevx-ai.github.io/easy-calc/discharge/">
+<meta property="og:image" content="https://simplevx-ai.github.io/easy-calc/icons/icon-512.png">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../assets/common.css">
+<style>
+  #types button small { font-weight: 600; color: var(--muted); }
+  #types button.on small { color: var(--main); }
+  .bar { height: 22px; background: #fff; border: 2px solid #c7d7fe; border-radius: 999px; overflow: hidden; margin-top: 12px; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--main), #3b82f6); border-radius: 999px; }
+  .barlabel { display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; margin-top: 4px; color: var(--main2); }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"전역일은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"복무기간은 입영한 날부터 세요. 그래서 입대일에 복무 개월 수를 더한 날의 하루 전이 전역일(복무 마지막 날)이에요. 예: 2025년 3월 1일 육군 입대 → 2026년 8월 31일."}},
+ {"@type":"Question","name":"8월 31일에 입대하면 18개월 뒤 2월에는 31일이 없는데요?","acceptedAnswer":{"@type":"Answer","text":"민법 제160조에 따라 마지막 달에 같은 날이 없으면 그 달 마지막 날에 기간이 끝나요. 2024년 8월 31일 입대 → 2026년 2월 28일로 계산해요."}},
+ {"@type":"Question","name":"군별 복무기간은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"병무청 안내 기준으로 육군·해병대 18개월, 해군 20개월, 공군 21개월, 상근예비역 18개월, 사회복무요원 21개월, 산업기능요원 34개월(보충역 23개월), 전문연구요원 36개월, 대체복무요원 36개월이에요."}},
+ {"@type":"Question","name":"진급 날짜(일병·상병·병장)도 알 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"2024년부터 병사도 진급 심사를 받아 진급이 늦어질 수 있어서 날짜를 정확히 알 수 없어요. 그래서 이 계산기에서는 진급 날짜를 보여 주지 않아요. 소속 부대에 확인하세요."}}
+]}
+</script>
+</head>
+<body data-tool="discharge">
+<main>
+  <h1>🎖️ 전역일 계산기</h1>
+  <p class="lead">군별과 입대일을 고르면 전역일, 남은 날, 복무율을 바로 알려 드려요.</p>
+
+  <section class="card">
+    <label class="f">군별·복무 종류</label>
+    <div class="seg" id="types"></div>
+    <label class="f" for="start">입대일 <span class="hint">사회복무요원은 소집일</span></label>
+    <input type="date" id="start">
+    <button class="btn" id="go" type="button">전역일 계산하기</button>
+    <div class="result hide" id="out" data-share></div>
+  </section>
+
+  <section class="card">
+    <h2>계산 방법</h2>
+    <p>복무기간은 <b>입영한 날부터</b> 세요(병역법 제18조). 기간 계산은 민법을 따라, 입대일에 복무 개월 수를 더한 날의 <b>하루 전</b>이 전역일이에요. 마지막 달에 같은 날이 없으면 그 달 마지막 날이에요.</p>
+    <p><b>복무율</b> = 입대일부터 오늘까지 날 수 ÷ 전체 복무 날 수 × 100 (입대일과 전역일 모두 포함).</p>
+    <h3>군별 복무기간 (병무청 안내)</h3>
+    <table class="t">
+      <tr><th>구분</th><th class="n">기간</th></tr>
+      <tr><td>육군 · 해병대 · 상근예비역</td><td class="n">18개월</td></tr>
+      <tr><td>해군</td><td class="n">20개월</td></tr>
+      <tr><td>공군 · 사회복무요원</td><td class="n">21개월</td></tr>
+      <tr><td>산업기능요원</td><td class="n">34개월 (보충역 23개월)</td></tr>
+      <tr><td>전문연구요원 · 대체복무요원</td><td class="n">36개월</td></tr>
+    </table>
+    <h3>계산 예시</h3>
+    <ul>
+      <li>육군, 2025년 3월 1일 입대 → 전역일 <b>2026년 8월 31일 (월)</b></li>
+      <li>공군, 2026년 1월 6일 입대 → 전역일 <b>2027년 10월 5일 (화)</b></li>
+      <li>육군, 2026년 1월 6일 입대 → 전역일 2027년 7월 5일, 2026년 12월 12일 기준 복무율 62.4%, 205일 남음</li>
+      <li>육군, 2024년 8월 31일 입대 → 2026년 2월에는 31일이 없어 <b>2026년 2월 28일</b></li>
+    </ul>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>전역일은 어떻게 계산하나요?</summary><p>복무기간은 입영한 날부터 세요. 그래서 입대일에 복무 개월 수를 더한 날의 하루 전이 전역일(복무 마지막 날)이에요. 예: 2025년 3월 1일 육군 입대 → 2026년 8월 31일.</p></details>
+    <details><summary>8월 31일에 입대하면 18개월 뒤 2월에는 31일이 없는데요?</summary><p>민법 제160조에 따라 마지막 달에 같은 날이 없으면 그 달 마지막 날에 기간이 끝나요. 2024년 8월 31일 입대 → 2026년 2월 28일로 계산해요.</p></details>
+    <details><summary>군별 복무기간은 얼마인가요?</summary><p>병무청 안내 기준으로 육군·해병대 18개월, 해군 20개월, 공군 21개월, 상근예비역 18개월, 사회복무요원 21개월, 산업기능요원 34개월(보충역 23개월), 전문연구요원 36개월, 대체복무요원 36개월이에요.</p></details>
+    <details><summary>진급 날짜(일병·상병·병장)도 알 수 있나요?</summary><p>2024년부터 병사도 진급 심사를 받아 진급이 늦어질 수 있어서 날짜를 정확히 알 수 없어요. 그래서 이 계산기에서는 진급 날짜를 보여 주지 않아요. 소속 부대에 확인하세요.</p></details>
+  </section>
+
+  <section class="card src">
+    <h2>기준과 출처</h2>
+    <ul>
+      <li>병무청 — 병역이행안내 개요(총괄): 현역병 육군·해병 18개월, 해군 20개월, 공군 21개월, 상근예비역 18개월, 사회복무요원 21개월, 산업기능요원 34개월(보충역 23개월), 전문연구요원 3년, 대체복무요원 36개월 (2026-12-12 확인)</li>
+      <li>병무청 광주지방병무청 — 육군 복무기간 18개월('20.6.2. 입영자부터 21개월→18개월) (2026-12-12 확인)</li>
+      <li>병역법 제18조 — 현역은 입영한 날부터 복무 (대법원 판결문 인용, 2026-12-12 확인)</li>
+      <li>민법 제160조 — 월로 정한 기간의 만료일, 해당일이 없으면 그 달 말일 (2026-12-12 확인)</li>
+      <li>YTN 보도(2025-05-30) — 2024년 6월 군인사법 시행규칙 개정으로 병사 진급 심사·진급 누락 가능</li>
+    </ul>
+    <p>휴가·영창·조기 전역 등은 반영하지 않아요. 복무기간이 줄어들던 2018~2021년 사이 입대자는 실제 기간이 다를 수 있어요. 정확한 날짜는 소속 부대나 병무청(1588-9090)에 확인하세요.</p>
+    <p>마지막 확인: 2026-12-12</p>
+  </section>
+</main>
+<script src="../assets/common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

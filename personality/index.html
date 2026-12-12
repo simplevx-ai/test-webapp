@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>성격 유형 테스트 (MBTI 스타일 재미용) - 20문항 무료 | 쉬운 생활 계산기</title>
+<meta name="description" content="생활 속 질문 20개로 알아보는 재미용 성격 유형 테스트. MBTI처럼 4가지 기준으로 16가지 유형을 보여 줍니다. 공식 MBTI® 검사가 아닌 무료 재미 테스트, 결과를 친구와 공유하세요.">
+<link rel="canonical" href="https://simplevx-ai.github.io/easy-calc/personality/">
+<meta property="og:title" content="성격 유형 테스트 (MBTI 스타일 재미용)">
+<meta property="og:description" content="생활 속 질문 20개, 3분이면 끝! 나는 16가지 중 어떤 유형일까?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simplevx-ai.github.io/easy-calc/personality/">
+<meta property="og:image" content="https://simplevx-ai.github.io/easy-calc/icons/icon-512.png">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../assets/common.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"이 테스트는 공식 MBTI 검사인가요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 공식 MBTI® 검사 문항을 쓰지 않았고, 생활 속 질문 20개를 새로 만든 재미용 테스트입니다. MBTI처럼 4가지 기준으로 나눠 보는 방식만 비슷합니다."}},
+ {"@type":"Question","name":"문항은 몇 개이고 얼마나 걸리나요?","acceptedAnswer":{"@type":"Answer","text":"20문항이고 보통 2~3분이면 끝납니다. 기준마다 5문항씩이라 비기는 일이 없습니다."}},
+ {"@type":"Question","name":"할 때마다 결과가 달라요.","acceptedAnswer":{"@type":"Answer","text":"그날 기분이나 상황에 따라 답이 달라질 수 있어서 그렇습니다. 한쪽으로 크게 기울지 않은 기준은 쉽게 바뀝니다. 재미로 보시고 사람을 판단하는 데 쓰지 마세요."}},
+ {"@type":"Question","name":"답한 내용이 저장되거나 보내지나요?","acceptedAnswer":{"@type":"Answer","text":"답은 서버로 보내지 않습니다. 마지막 결과 4글자만 이 기기 브라우저에 저장되어 다음에 다시 볼 수 있습니다."}}
+]}
+</script>
+<style>
+main { word-break: keep-all; overflow-wrap: break-word; }
+.disclaim { background: #fff8e6; border-radius: 12px; padding: 10px 12px; font-size: 14.5px; color: #7c5a00; margin: 0 0 12px; }
+.qhead { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--muted); }
+.prog { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 8px 0 16px; }
+.prog i { display: block; height: 100%; background: var(--main); border-radius: 99px; transition: width .25s; }
+#qt { font-size: 22px; line-height: 1.4; margin: 4px 0 16px; min-height: 2.8em; }
+.ans { display: block; width: 100%; text-align: left; border: 2px solid var(--line); background: #fff; border-radius: 14px; padding: 16px; font: inherit; font-size: 18px; font-weight: 700; margin-top: 10px; cursor: pointer; color: var(--ink); }
+.ans:hover { border-color: #93b4fb; }
+.ans.on { border-color: var(--main); background: var(--soft); }
+.ans:active { transform: scale(.99); }
+#back { margin-top: 14px; }
+#back:disabled { opacity: .4; }
+.rtop { text-align: center; }
+#rCode { font-size: 44px; font-weight: 900; letter-spacing: 4px; color: var(--main2); }
+#rBody .th { justify-content: center; text-align: center; }
+#rBody small { display: none; }
+#rBody h3 { font-size: 22px; }
+.th { display: flex; gap: 10px; align-items: center; }
+.emo { font-size: 34px; line-height: 1; }
+.type h3 { margin: 0; font-size: 18px; }
+.type small { color: var(--main); font-weight: 900; letter-spacing: 1px; }
+.type p { margin: 8px 0 0; }
+.type .k { font-size: 15.5px; }
+#types .type { border-top: 1px solid var(--line); padding: 12px 0; }
+#types .type:first-child { border-top: none; }
+.axis { margin-top: 12px; font-size: 14.5px; }
+.axis .ends { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); }
+.axis .ends .win { color: var(--main2); font-weight: 800; }
+.track { height: 12px; background: #fde2e2; border-radius: 99px; overflow: hidden; margin-top: 4px; }
+.track i { display: block; height: 100%; background: var(--main); }
+.fc { display: flex; gap: 10px; align-items: center; font-size: 18px; margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .prog i { transition: none; } }
+</style>
+</head>
+<body data-tool="personality">
+<main>
+  <h1>🧩 성격 유형 테스트 <span style="font-size:16px;color:var(--muted)">(MBTI 스타일 · 재미용)</span></h1>
+  <p class="lead">생활 속 질문 20개로 나와 가까운 성격 유형을 알아봐요. 3분이면 끝나요.</p>
+  <p class="disclaim">이 테스트는 공식 MBTI® 검사가 아니에요. 질문은 모두 새로 만들었고, MBTI처럼 4가지 기준으로 나눠 보는 방식만 빌린 재미용 테스트예요. 진로·채용·진단에는 쓰지 마세요.</p>
+
+  <div class="result hide" id="friend" style="margin-bottom:12px"></div>
+
+  <section class="card" id="start">
+    <h2>시작해 볼까요?</h2>
+    <p>두 가지 중 <b>평소의 나와 더 가까운 쪽</b>을 고르세요. 정답은 없어요. 너무 오래 고민하지 말고 먼저 떠오르는 쪽을 누르면 돼요.</p>
+    <button class="btn" id="go">시작하기 (20문항)</button>
+    <p class="hint" id="lastBox" style="margin:10px 0 0"></p>
+  </section>
+
+  <section class="card hide" id="quiz" aria-live="polite">
+    <div class="qhead"><span id="qn">1 / 20</span><span class="hint">더 가까운 쪽을 눌러요</span></div>
+    <div class="prog"><i id="bar" style="width:0"></i></div>
+    <p id="qt"></p>
+    <button type="button" class="ans" id="qa"></button>
+    <button type="button" class="ans" id="qb"></button>
+    <button type="button" class="chip" id="back">← 이전 질문</button>
+  </section>
+
+  <section class="card hide" id="result">
+    <div class="result" data-share style="margin-top:0">
+      <div class="rtop"><div class="label">나의 성격 유형</div><div id="rCode">-</div></div>
+      <div id="rBody"></div>
+      <div id="bars"></div>
+    </div>
+    <button class="btn sub" id="retake">다시 하기</button>
+  </section>
+
+  <section class="card">
+    <h2>16가지 유형 한눈에 보기</h2>
+    <p class="hint">모든 유형에는 저마다 좋은 점이 있어요. 아래 글은 재미로 쓴 것이에요.</p>
+    <div id="types">
+      <article class="type" data-code="ISTJ"><div class="th"><span class="emo">🗂️</span><div><small>ISTJ</small><h3>믿음직한 살림꾼</h3></div></div><p>한 번 맡은 일은 끝까지 해내는 사람. 약속과 순서를 잘 지켜서 주변 사람들이 마음 놓고 기대요.</p><p class="k"><b>잘하는 점</b> 꼼꼼함 · 책임감 · 꾸준함</p><p class="k"><b>이렇게 해 보세요</b> 가끔은 계획에 없던 작은 즐거움도 허락해 보세요.</p></article>
+      <article class="type" data-code="ISFJ"><div class="th"><span class="emo">🧶</span><div><small>ISFJ</small><h3>다정한 지킴이</h3></div></div><p>말없이 챙겨 주는 따뜻한 사람. 다른 사람이 무엇이 필요한지 먼저 알아채요.</p><p class="k"><b>잘하는 점</b> 배려 · 성실함 · 기억력</p><p class="k"><b>이렇게 해 보세요</b> 남을 챙기는 만큼 내 마음도 챙겨 주세요. "힘들어"라고 말해도 괜찮아요.</p></article>
+      <article class="type" data-code="INFJ"><div class="th"><span class="emo">🕯️</span><div><small>INFJ</small><h3>깊은 마음의 조언가</h3></div></div><p>사람의 속마음을 잘 읽고 깊이 공감하는 사람. 조용하지만 뜻이 단단해요.</p><p class="k"><b>잘하는 점</b> 통찰력 · 공감 · 신념</p><p class="k"><b>이렇게 해 보세요</b> 모든 걸 완벽하게 이해하려 애쓰지 않아도 돼요. 쉬는 시간도 꼭 넣어 주세요.</p></article>
+      <article class="type" data-code="INTJ"><div class="th"><span class="emo">🧭</span><div><small>INTJ</small><h3>조용한 설계자</h3></div></div><p>멀리 내다보고 계획을 세우는 사람. 복잡한 문제도 차분히 풀 길을 찾아요.</p><p class="k"><b>잘하는 점</b> 전략 · 집중력 · 독립심</p><p class="k"><b>이렇게 해 보세요</b> 좋은 생각을 주변과 조금 더 자주 나눠 보세요. 함께하면 더 멀리 가요.</p></article>
+      <article class="type" data-code="ISTP"><div class="th"><span class="emo">🔧</span><div><small>ISTP</small><h3>손재주 많은 해결사</h3></div></div><p>고장 난 건 일단 뜯어보는 사람. 급한 일이 생겨도 침착하게 바로 손을 써요.</p><p class="k"><b>잘하는 점</b> 침착함 · 손재주 · 실용성</p><p class="k"><b>이렇게 해 보세요</b> 마음속 생각도 가끔 말로 꺼내 주면 가까운 사람들이 반가워해요.</p></article>
+      <article class="type" data-code="ISFP"><div class="th"><span class="emo">🎨</span><div><small>ISFP</small><h3>따뜻한 감성 예술가</h3></div></div><p>작은 아름다움을 잘 알아보는 사람. 부드럽고 겸손해서 함께 있으면 편안해요.</p><p class="k"><b>잘하는 점</b> 감수성 · 너그러움 · 미적 감각</p><p class="k"><b>이렇게 해 보세요</b> 하고 싶은 말이 있으면 미루지 말고 살짝이라도 꺼내 보세요.</p></article>
+      <article class="type" data-code="INFP"><div class="th"><span class="emo">🌙</span><div><small>INFP</small><h3>꿈꾸는 이야기꾼</h3></div></div><p>마음속에 풍부한 세계를 가진 사람. 진심을 소중히 여기고 다른 사람의 아픔에 잘 공감해요.</p><p class="k"><b>잘하는 점</b> 상상력 · 진정성 · 공감</p><p class="k"><b>이렇게 해 보세요</b> 큰 꿈을 작은 첫걸음으로 나눠 보세요. 오늘 하나만 해도 충분해요.</p></article>
+      <article class="type" data-code="INTP"><div class="th"><span class="emo">🔍</span><div><small>INTP</small><h3>궁금한 게 많은 탐구가</h3></div></div><p>"왜 그럴까?"를 끝까지 파고드는 사람. 남다른 생각으로 새로운 답을 찾아내요.</p><p class="k"><b>잘하는 점</b> 분석력 · 호기심 · 창의력</p><p class="k"><b>이렇게 해 보세요</b> 생각이 정리되면 작게라도 직접 해 보세요. 해 보면서 더 잘 보여요.</p></article>
+      <article class="type" data-code="ESTP"><div class="th"><span class="emo">⚡</span><div><small>ESTP</small><h3>행동파 모험가</h3></div></div><p>생각보다 몸이 먼저 나가는 사람. 현장에서 빠르게 판단하고 분위기를 살려요.</p><p class="k"><b>잘하는 점</b> 순발력 · 대담함 · 현실 감각</p><p class="k"><b>이렇게 해 보세요</b> 큰 결정 앞에서는 하룻밤만 자고 정해 보세요.</p></article>
+      <article class="type" data-code="ESFP"><div class="th"><span class="emo">🎉</span><div><small>ESFP</small><h3>분위기 메이커</h3></div></div><p>어디서든 웃음을 만드는 사람. 지금 이 순간을 즐길 줄 알고 사람들을 편하게 해 줘요.</p><p class="k"><b>잘하는 점</b> 친화력 · 밝음 · 센스</p><p class="k"><b>이렇게 해 보세요</b> 즐거운 계획 사이에 다음 달 할 일도 하나쯤 적어 두면 든든해요.</p></article>
+      <article class="type" data-code="ENFP"><div class="th"><span class="emo">✨</span><div><small>ENFP</small><h3>반짝이는 아이디어 친구</h3></div></div><p>새로운 생각과 사람을 좋아하는 사람. 주변에 힘과 웃음을 불어넣어요.</p><p class="k"><b>잘하는 점</b> 열정 · 아이디어 · 따뜻함</p><p class="k"><b>이렇게 해 보세요</b> 시작한 일 중 하나를 골라 끝까지 가 보세요. 마무리의 기쁨도 커요.</p></article>
+      <article class="type" data-code="ENTP"><div class="th"><span class="emo">💡</span><div><small>ENTP</small><h3>재치 있는 토론가</h3></div></div><p>말과 생각이 빠른 사람. 남들이 못 본 길을 찾아내고 새 일을 즐겁게 벌여요.</p><p class="k"><b>잘하는 점</b> 재치 · 도전 정신 · 순발력</p><p class="k"><b>이렇게 해 보세요</b> 이기는 대화보다 함께 웃는 대화가 더 오래 남아요.</p></article>
+      <article class="type" data-code="ESTJ"><div class="th"><span class="emo">📋</span><div><small>ESTJ</small><h3>든든한 반장</h3></div></div><p>일을 정리하고 사람들을 이끄는 사람. 무엇을 언제까지 할지 분명하게 정해 줘요.</p><p class="k"><b>잘하는 점</b> 실행력 · 정리 · 책임감</p><p class="k"><b>이렇게 해 보세요</b> 다른 방식으로 하는 사람의 이야기도 한 번 들어 보면 더 좋은 길이 보여요.</p></article>
+      <article class="type" data-code="ESFJ"><div class="th"><span class="emo">🤝</span><div><small>ESFJ</small><h3>챙겨 주는 마음씨</h3></div></div><p>모임을 따뜻하게 만드는 사람. 생일과 경조사를 잘 챙기고 모두가 함께하도록 도와요.</p><p class="k"><b>잘하는 점</b> 친절 · 협동 · 세심함</p><p class="k"><b>이렇게 해 보세요</b> 모두를 만족시키지 못해도 괜찮아요. 내 마음도 자주 들여다봐 주세요.</p></article>
+      <article class="type" data-code="ENFJ"><div class="th"><span class="emo">📣</span><div><small>ENFJ</small><h3>힘을 주는 응원단장</h3></div></div><p>다른 사람의 좋은 점을 찾아 키워 주는 사람. 말 한마디로 사람들에게 힘을 줘요.</p><p class="k"><b>잘하는 점</b> 격려 · 소통 · 리더십</p><p class="k"><b>이렇게 해 보세요</b> 남을 돕는 만큼 나를 위한 시간도 일정에 꼭 넣어 두세요.</p></article>
+      <article class="type" data-code="ENTJ"><div class="th"><span class="emo">🚀</span><div><small>ENTJ</small><h3>앞장서는 리더</h3></div></div><p>목표를 정하면 길을 만들어 가는 사람. 큰일도 겁내지 않고 사람들을 모아 해내요.</p><p class="k"><b>잘하는 점</b> 결단력 · 추진력 · 계획</p><p class="k"><b>이렇게 해 보세요</b> 빠르게 가다가도 가끔 멈춰 함께 가는 사람들 마음을 물어봐 주세요.</p></article>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4가지 기준은 이렇게 봐요</h2>
+    <ul>
+      <li><b>E · I</b> — 힘을 어디서 얻나요? 사람들과 함께(E) / 혼자 차분히(I)</li>
+      <li><b>S · N</b> — 무엇을 먼저 보나요? 지금 보이는 사실(S) / 앞으로의 가능성(N)</li>
+      <li><b>T · F</b> — 무엇으로 정하나요? 논리와 원칙(T) / 마음과 관계(F)</li>
+      <li><b>J · P</b> — 어떻게 지내나요? 미리 계획대로(J) / 그때그때 유연하게(P)</li>
+    </ul>
+    <p>기준마다 5문항씩, 모두 20문항이에요. 더 많이 고른 쪽 글자가 결과가 되고, 몇 %나 기울었는지도 막대로 보여 줘요. 50%에 가까운 기준은 두 쪽 모습을 다 가진 거예요.</p>
+    <h3>하는 방법</h3>
+    <ol>
+      <li><b>시작하기</b>를 눌러요.</li>
+      <li>두 답 중 평소 나와 더 가까운 쪽을 눌러요. 잘못 눌렀으면 '이전 질문'으로 돌아가요.</li>
+      <li>결과가 나오면 <b>친구에게 보내기</b>로 단톡방에 보내요. 친구가 링크를 열면 내 결과가 먼저 보여요.</li>
+    </ol>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>이 테스트는 공식 MBTI 검사인가요?</summary><p>아니에요. 공식 MBTI® 검사 문항을 쓰지 않았고, 생활 속 질문 20개를 새로 만든 재미용 테스트예요. MBTI처럼 4가지 기준으로 나눠 보는 방식만 비슷해요. 정식 검사는 자격을 갖춘 전문 기관에서 받으세요.</p></details>
+    <details><summary>문항은 몇 개이고 얼마나 걸리나요?</summary><p>20문항이고 보통 2~3분이면 끝나요. 기준마다 5문항씩이라 비기는 일이 없어요.</p></details>
+    <details><summary>할 때마다 결과가 달라요.</summary><p>그날 기분이나 상황에 따라 답이 달라질 수 있어서 그래요. 한쪽으로 크게 기울지 않은 기준은 쉽게 바뀌어요. 재미로 보시고 사람을 판단하는 데 쓰지 마세요.</p></details>
+    <details><summary>답한 내용이 저장되거나 보내지나요?</summary><p>답은 서버로 보내지 않아요. 마지막 결과 4글자만 이 기기 브라우저에 저장돼서 다음에 다시 볼 수 있어요.</p></details>
+  </section>
+
+  <section class="card src">
+    <h2>안내</h2>
+    <ul>
+      <li>MBTI, Myers-Briggs Type Indicator는 미국 Myers &amp; Briggs Foundation의 상표(등록 상표)예요. 이 페이지는 그 재단·검사 출판사와 관계없고, 공식 문항·결과 글을 쓰지 않았어요.</li>
+      <li>질문 20개와 유형 설명 16개는 이 사이트가 직접 쓴 재미용 글이에요.</li>
+      <li>의학·심리 진단이 아니에요. 고민이 깊다면 전문가와 상담하세요.</li>
+    </ul>
+    <p>마지막 확인: 2026-12-12</p>
+  </section>
+</main>
+<script src="../assets/common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

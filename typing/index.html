@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>타자 연습 - 한글 타자연습·영타연습, 타수와 정확도 바로 확인 | 쉬운 생활 계산기</title>
+<meta name="description" content="설치 없이 바로 하는 무료 타자 연습. 한글(두벌식)과 영어, 짧은 글·긴 글. 분당 타수와 정확도, 틀린 글자 표시, 최고 기록 저장.">
+<link rel="canonical" href="https://simplevx-ai.github.io/easy-calc/typing/">
+<meta property="og:title" content="타자 연습 - 한글·영어 타수 측정">
+<meta property="og:description" content="속담과 짧은 글로 하는 무료 타자 연습. 분당 타수와 정확도를 바로 보여 줍니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simplevx-ai.github.io/easy-calc/typing/">
+<meta property="og:image" content="https://simplevx-ai.github.io/easy-calc/icons/icon-512.png">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../assets/common.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"한글 타수는 어떻게 세나요?","acceptedAnswer":{"@type":"Answer","text":"두벌식 자판에서 누르는 키 수로 셉니다. 예를 들어 '가'는 ㄱ·ㅏ 2번, '닭'은 ㄷ·ㅏ·ㄹ·ㄱ 4번, '과'는 ㄱ·ㅗ·ㅏ 3번입니다. 맞게 친 글자의 키 수를 걸린 시간(분)으로 나눈 값이 분당 타수입니다."}},
+ {"@type":"Question","name":"다른 타자 연습 프로그램과 타수가 다른 이유는?","acceptedAnswer":{"@type":"Answer","text":"프로그램마다 셈법이 다릅니다. 이 연습은 Shift는 세지 않고, 틀린 글자의 키는 타수에 넣지 않습니다. 같은 기준으로 꾸준히 재면 실력이 느는 것을 확인할 수 있습니다."}},
+ {"@type":"Question","name":"휴대폰에서도 되나요?","acceptedAnswer":{"@type":"Answer","text":"화면은 열리지만 이 연습은 컴퓨터 키보드(실물 자판)를 위한 것입니다. 휴대폰 화면 자판은 누르는 방식이 달라 타수가 정확하지 않습니다."}},
+ {"@type":"Question","name":"최고 기록은 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"이 기기(브라우저) 안에만 저장되고 서버로 보내지 않습니다. 정확도가 90% 이상일 때만 최고 기록으로 남깁니다."}}
+]}
+</script>
+<style>
+.target { font-size: 24px; line-height: 1.7; letter-spacing: .5px; background: #f8fafc; border: 2px solid var(--line); border-radius: 14px; padding: 14px; min-height: 70px; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; cursor: text; }
+.target span.ok { color: var(--good); }
+.target span.bad { color: #fff; background: var(--bad); border-radius: 4px; }
+.target span.todo { color: var(--ink); }
+.target span.cur { border-bottom: 3px solid var(--main); }
+.target .extra { margin-left: 6px; font-size: 15px; padding: 0 6px; }
+#inp { font-size: 22px; margin-top: 10px; }
+.nextline { color: var(--muted); font-size: 15px; margin-top: 8px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.stat { background: var(--soft); border-radius: 12px; padding: 10px; text-align: center; }
+.stat .k { font-size: 13.5px; color: var(--muted); font-weight: 700; }
+.stat .v { font-size: 26px; font-weight: 900; color: var(--main2); font-variant-numeric: tabular-nums; }
+.toprow { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.toprow b { font-size: 16px; }
+.small { font-size: 14.5px; color: var(--muted); }
+.btns2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btns2 .btn { margin-top: 12px; }
+.rgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; text-align: center; }
+.rgrid .big { font-size: 28px; }
+</style>
+</head>
+<body data-tool="typing">
+<main>
+  <h1>⌨️ 타자 연습</h1>
+  <p class="lead">한글·영어 타자 연습을 바로 시작하세요. 분당 타수와 정확도를 보여 주고, 최고 기록을 남겨 줘요.</p>
+
+  <section class="card">
+    <div class="note hide" id="phoneNote">📱 이 연습은 <b>컴퓨터 키보드</b>용이에요. 휴대폰 화면 자판으로는 타수가 정확하지 않아요.</div>
+    <label class="f">언어</label>
+    <div class="seg" id="langSeg"><button type="button" class="on" data-v="ko">한글 (두벌식)</button><button type="button" data-v="en">영어</button></div>
+    <label class="f">연습 종류</label>
+    <div class="seg" id="kindSeg"><button type="button" class="on" data-v="short">짧은 글 10문장</button><button type="button" data-v="long">긴 글 5줄</button></div>
+    <div class="toprow"><span class="small">최고 기록: <b id="best">아직 없음</b></span><span class="small">문장 <b id="prog">1 / 10</b></span></div>
+  </section>
+
+  <section class="card" id="practice">
+    <div class="target" id="target" aria-live="polite"></div>
+    <input type="text" id="inp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="위 문장을 그대로 치고 엔터" aria-label="여기에 위 문장을 치세요">
+    <div class="nextline" id="next"></div>
+    <p class="small" id="langHint" style="margin:6px 0 0"></p>
+    <div class="stats">
+      <div class="stat"><div class="k">분당 타수</div><div class="v" id="sSpeed">0</div></div>
+      <div class="stat"><div class="k">정확도 %</div><div class="v" id="sAcc">100</div></div>
+      <div class="stat"><div class="k">걸린 시간</div><div class="v" id="sTime">0초</div></div>
+    </div>
+    <button type="button" class="btn sub" id="restart">↻ 처음부터 새 문장</button>
+  </section>
+
+  <section class="card hide" id="done">
+    <h2>연습 끝!</h2>
+    <div class="result" data-share>
+      <div class="rgrid">
+        <div><div class="label">분당 타수</div><div class="big" id="rSpeed">-</div></div>
+        <div><div class="label">정확도</div><div class="big" id="rAcc">-</div></div>
+        <div><div class="label">걸린 시간</div><div class="big" id="rTime">-</div></div>
+      </div>
+      <p id="rMsg" style="margin:10px 0 0;font-weight:700"></p>
+    </div>
+    <button type="button" class="btn" id="again">한 번 더 하기</button>
+  </section>
+
+  <section class="card">
+    <h2>계산 방법</h2>
+    <p><b>분당 타수</b> = 맞게 친 글자의 키 수 ÷ 걸린 시간(분). 틀린 글자의 키는 넣지 않아요.</p>
+    <p><b>한글 키 수</b>는 두벌식 자판에서 실제로 누르는 횟수로 셉니다.</p>
+    <ul>
+      <li>자음·모음 하나 = 1번 (쌍자음 ㄲ·ㄸ·ㅃ·ㅆ·ㅉ, 모음 ㅒ·ㅖ는 Shift와 함께 한 번 누르므로 1번, Shift는 세지 않음)</li>
+      <li>겹모음 ㅘ·ㅙ·ㅚ·ㅝ·ㅞ·ㅟ·ㅢ = 2번 (예: ㅘ = ㅗ + ㅏ)</li>
+      <li>겹받침 ㄳ·ㄵ·ㄶ·ㄺ·ㄻ·ㄼ·ㄽ·ㄾ·ㄿ·ㅀ·ㅄ = 2번 (예: ㄺ = ㄹ + ㄱ)</li>
+      <li>띄어쓰기·문장부호·영문·숫자 = 1번</li>
+    </ul>
+    <p><b>정확도</b> = 맞은 글자 수 ÷ 문장 글자 수 × 100. 문장보다 더 친 글자는 틀린 것으로 봅니다.</p>
+    <h3>계산 예시</h3>
+    <table class="t">
+      <tr><th>글자</th><th>누르는 키</th><th class="n">키 수</th></tr>
+      <tr><td>가</td><td>ㄱ ㅏ</td><td class="n">2</td></tr>
+      <tr><td>닭</td><td>ㄷ ㅏ ㄹ ㄱ</td><td class="n">4</td></tr>
+      <tr><td>과</td><td>ㄱ ㅗ ㅏ</td><td class="n">3</td></tr>
+      <tr><td>안녕하세요</td><td>3 + 3 + 2 + 2 + 2</td><td class="n">12</td></tr>
+    </table>
+    <p>“안녕하세요”(12타)를 3초 만에 틀림없이 쳤다면 12 ÷ 0.05분 = <b>분당 240타</b>예요.</p>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>한글 타수는 어떻게 세나요?</summary><p>두벌식 자판에서 누르는 키 수로 셉니다. 예를 들어 ‘가’는 ㄱ·ㅏ 2번, ‘닭’은 ㄷ·ㅏ·ㄹ·ㄱ 4번, ‘과’는 ㄱ·ㅗ·ㅏ 3번입니다. 맞게 친 글자의 키 수를 걸린 시간(분)으로 나눈 값이 분당 타수입니다.</p></details>
+    <details><summary>다른 타자 연습 프로그램과 타수가 다른 이유는?</summary><p>프로그램마다 셈법이 다릅니다. 이 연습은 Shift는 세지 않고, 틀린 글자의 키는 타수에 넣지 않습니다. 같은 기준으로 꾸준히 재면 실력이 느는 것을 확인할 수 있습니다.</p></details>
+    <details><summary>휴대폰에서도 되나요?</summary><p>화면은 열리지만 이 연습은 컴퓨터 키보드(실물 자판)를 위한 것입니다. 휴대폰 화면 자판은 누르는 방식이 달라 타수가 정확하지 않습니다.</p></details>
+    <details><summary>최고 기록은 어디에 저장되나요?</summary><p>이 기기(브라우저) 안에만 저장되고 서버로 보내지 않습니다. 정확도가 90% 이상일 때만 최고 기록으로 남깁니다.</p></details>
+  </section>
+
+  <section class="card src">
+    <h2>기준과 출처</h2>
+    <ul>
+      <li>자판: 표준 두벌식 한글 자판 배열 (KS X 5002) 기준 키 수</li>
+      <li>한글 글자 나누기: 유니코드 한글 음절(U+AC00~U+D7A3) 초성·중성·종성 계산식</li>
+      <li>연습 문장: 예부터 전해 오는 우리 속담·영어 속담과 이 사이트가 직접 쓴 문장 (저작권 있는 글 쓰지 않음)</li>
+    </ul>
+    <p>마지막 확인: 2026-12-12</p>
+  </section>
+</main>
+<script src="../assets/common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

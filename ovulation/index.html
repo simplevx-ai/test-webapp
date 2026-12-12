@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>배란일 계산기 - 가임기·다음 생리 예정일·출산 예정일 | 쉬운 생활 계산기</title>
+<meta name="description" content="마지막 생리 시작일과 평균 주기만 넣으면 배란 예정일, 가임기, 다음 생리 예정일을 3달 달력으로 보여 줍니다. 출산 예정일(280일) 계산도 함께. 참고용.">
+<link rel="canonical" href="https://simplevx-ai.github.io/easy-calc/ovulation/">
+<meta property="og:title" content="배란일 계산기 - 가임기·생리 예정일 달력">
+<meta property="og:description" content="마지막 생리 시작일과 주기로 배란 예정일·가임기·다음 생리 예정일을 계산합니다. 참고용.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simplevx-ai.github.io/easy-calc/ovulation/">
+<meta property="og:image" content="https://simplevx-ai.github.io/easy-calc/icons/icon-512.png">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../assets/common.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"배란일은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"대부분 다음 생리 시작 약 14일 전에 배란이 됩니다. 그래서 마지막 생리 시작일에 평균 주기를 더해 다음 생리 예정일을 구하고, 거기서 14일을 빼서 배란 예정일로 봅니다."}},
+ {"@type":"Question","name":"가임기는 며칠인가요?","acceptedAnswer":{"@type":"Answer","text":"정자는 몸 안에서 최대 5일쯤 살고 난자는 약 12시간 삽니다(MSD 매뉴얼). 그래서 배란 5일 전부터 배란일까지 약 6일을 임신 가능성이 높은 날로 봅니다(Wilcox 등, BMJ 2000)."}},
+ {"@type":"Question","name":"이 계산으로 피임해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"안 됩니다. 달력으로 계산하는 방법은 보통 사용 시 1년에 약 12%가 임신한다는 자료(MSD 매뉴얼)가 있을 만큼 실패가 많습니다. 피임과 임신 계획은 산부인과 의료진과 상담하세요."}},
+ {"@type":"Question","name":"출산 예정일은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"마지막 생리 시작일에 280일(40주)을 더합니다. 28일 주기를 기준으로 한 계산이라 주기가 다르면 차이가 날 수 있고, 병원에서는 임신 초기 초음파로 예정일을 고치기도 합니다."}},
+ {"@type":"Question","name":"생리 주기가 불규칙하면요?","acceptedAnswer":{"@type":"Answer","text":"주기가 들쭉날쭉하면 배란일 계산이 잘 맞지 않습니다. 주기가 계속 불규칙하면 진료를 받아 보세요. 이 계산기는 21~35일 주기만 받습니다."}}
+]}
+</script>
+<style>
+.warn { background: #fef2f2; border: 2px solid #fecaca; color: #991b1b; border-radius: 14px; padding: 12px 14px; font-size: 15.5px; font-weight: 700; margin-bottom: 12px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+.tabs button { border: 2px solid var(--line); background: #fff; border-radius: 12px; padding: 12px; font: inherit; font-weight: 800; font-size: 16.5px; cursor: pointer; }
+.tabs button.on { border-color: var(--main); background: var(--soft); color: var(--main); }
+.rrow { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid #dbe4ff; align-items: baseline; flex-wrap: wrap; }
+.rrow:last-child { border-bottom: none; }
+.rrow .v { font-size: 21px; font-weight: 900; color: var(--main2); }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 14px; margin: 10px 0; }
+.legend i { display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: -3px; margin-right: 4px; }
+.mon { margin-top: 12px; }
+.mt { font-weight: 800; margin-bottom: 4px; }
+.grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
+.grid b { font-size: 13px; color: var(--muted); }
+.grid span { padding: 7px 0; border-radius: 8px; font-size: 15.5px; font-variant-numeric: tabular-nums; }
+.grid .fert, .legend .fert { background: #dcfce7; }
+.grid .ov, .legend .ov { background: #16a34a; color: #fff; font-weight: 800; }
+.grid .period, .legend .period { background: #fee2e2; color: #b91c1c; font-weight: 800; }
+.grid .today, .legend .today { outline: 2px solid var(--main); }
+#tblWrap { overflow-x: auto; }
+</style>
+</head>
+<body data-tool="ovulation">
+<main>
+  <h1>🌸 배란일 계산기</h1>
+  <p class="lead">마지막 생리 시작일과 평균 주기로 배란 예정일, 가임기, 다음 생리 예정일을 계산해요. 출산 예정일도 볼 수 있어요.</p>
+  <div class="warn">⚠️ 참고용 계산이에요. 피임이나 임신 판단에 쓰지 마세요. 몸 상태는 사람마다, 달마다 다르니 꼭 산부인과 의료진과 상담하세요.</div>
+
+  <section class="card">
+    <div class="tabs" id="tabs"><button type="button" class="on" data-v="ov">배란일·가임기</button><button type="button" data-v="due">출산 예정일</button></div>
+
+    <div id="panelOv">
+      <label class="f" for="lmp">마지막 생리 시작일 <span class="hint">생리가 시작된 첫날</span></label>
+      <input type="date" id="lmp">
+      <label class="f" for="len">평균 생리 주기 <span class="hint">생리 첫날부터 다음 생리 첫날 전까지</span></label>
+      <select id="len"></select>
+      <button class="btn" id="go">계산하기</button>
+      <div class="result hide" id="outOv">
+        <div class="rrow"><span class="label">다음 생리 예정일</span><span class="v" id="rNext">-</span></div>
+        <div class="rrow"><span class="label">배란 예정일</span><span class="v" id="rOv">-</span></div>
+        <div class="rrow"><span class="label">가임기 (임신 가능성이 높은 때)</span><span class="v" id="rFert">-</span></div>
+        <p class="note hide" id="skipNote"></p>
+        <h3>앞으로 3번의 주기</h3>
+        <div id="tblWrap"><table class="t"><thead><tr><th>#</th><th>가임기</th><th>배란 예정</th><th>생리 예정</th></tr></thead><tbody id="tbl"></tbody></table></div>
+        <div class="legend"><span><i class="period"></i>생리 시작(예정)</span><span><i class="fert"></i>가임기</span><span><i class="ov"></i>배란 예정</span><span><i class="today"></i>오늘</span></div>
+        <div id="cal"></div>
+      </div>
+    </div>
+
+    <div id="panelDue" class="hide">
+      <label class="f" for="lmp2">마지막 생리 시작일</label>
+      <input type="date" id="lmp2">
+      <button class="btn" id="go2">출산 예정일 계산</button>
+      <div class="result hide" id="outDue">
+        <div class="label">출산 예정일 (마지막 생리 시작일 + 280일)</div>
+        <div class="big" id="rDue">-</div>
+        <div class="rrow"><span class="label">오늘 임신 주수</span><span class="v" id="rWeek">-</span></div>
+        <div class="rrow"><span class="label">남은 날</span><span class="v" id="rLeft">-</span></div>
+        <p class="note">예정일 전 3주 ~ 후 2주 사이의 출산은 정상 범위로 봐요(MSD 매뉴얼). 병원에서 초음파로 예정일을 고칠 수 있어요.</p>
+      </div>
+    </div>
+    <div data-share></div>
+  </section>
+
+  <section class="card">
+    <h2>계산 방법</h2>
+    <ol>
+      <li><b>다음 생리 예정일</b> = 마지막 생리 시작일 + 평균 주기</li>
+      <li><b>배란 예정일</b> = 다음 생리 예정일 − 14일 (대부분 생리 시작 약 14일 전에 배란)</li>
+      <li><b>가임기</b> = 배란 예정일 5일 전 ~ 배란 예정일 (6일). 정자는 최대 5일쯤, 난자는 약 12시간 살기 때문이에요.</li>
+      <li><b>출산 예정일</b> = 마지막 생리 시작일 + 280일 (40주)</li>
+    </ol>
+    <p>마지막 생리 시작일이 오래전이면 같은 주기가 계속됐다고 보고 오늘이 들어 있는 주기부터 보여 줘요.</p>
+    <h3>계산 예시</h3>
+    <p>마지막 생리 시작일 <b>2026년 12월 1일</b>, 주기 <b>28일</b>이면</p>
+    <ul>
+      <li>다음 생리 예정일: 12월 1일 + 28일 = <b>12월 29일</b></li>
+      <li>배란 예정일: 12월 29일 − 14일 = <b>12월 15일</b></li>
+      <li>가임기: <b>12월 10일 ~ 12월 15일</b></li>
+      <li>출산 예정일: 12월 1일 + 280일 = <b>2027년 9월 7일</b></li>
+    </ul>
+    <p>주기가 32일이면 다음 생리 예정일은 2027년 1월 2일, 배란 예정일은 12월 19일로 4일 늦어져요. 손으로 계산하는 방법(마지막 생리 시작일에서 3개월을 빼고 1년 7일을 더하기)은 달의 길이 때문에 280일 계산과 1~3일 차이가 날 수 있어요.</p>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>배란일은 어떻게 계산하나요?</summary><p>대부분 다음 생리 시작 약 14일 전에 배란이 됩니다. 그래서 마지막 생리 시작일에 평균 주기를 더해 다음 생리 예정일을 구하고, 거기서 14일을 빼서 배란 예정일로 봅니다.</p></details>
+    <details><summary>가임기는 며칠인가요?</summary><p>정자는 몸 안에서 최대 5일쯤 살고 난자는 약 12시간 삽니다(MSD 매뉴얼). 그래서 배란 5일 전부터 배란일까지 약 6일을 임신 가능성이 높은 날로 봅니다(Wilcox 등, BMJ 2000).</p></details>
+    <details><summary>이 계산으로 피임해도 되나요?</summary><p>안 됩니다. 달력으로 계산하는 방법은 보통 사용 시 1년에 약 12%가 임신한다는 자료(MSD 매뉴얼)가 있을 만큼 실패가 많습니다. 피임과 임신 계획은 산부인과 의료진과 상담하세요.</p></details>
+    <details><summary>출산 예정일은 어떻게 계산하나요?</summary><p>마지막 생리 시작일에 280일(40주)을 더합니다. 28일 주기를 기준으로 한 계산이라 주기가 다르면 차이가 날 수 있고, 병원에서는 임신 초기 초음파로 예정일을 고치기도 합니다.</p></details>
+    <details><summary>생리 주기가 불규칙하면요?</summary><p>주기가 들쭉날쭉하면 배란일 계산이 잘 맞지 않습니다. 주기가 계속 불규칙하면 진료를 받아 보세요. 이 계산기는 21~35일 주기만 받습니다.</p></details>
+  </section>
+
+  <section class="card src">
+    <h2>기준과 출처</h2>
+    <ul>
+      <li>MSD 매뉴얼 일반인용(한국어) — 「생식능력 인지 기반 피임법」: 대부분 월경 시작 약 14일 전 배란, 정자 최대 5일·난자 약 12시간 생존, 달력법 1년 임신율 완벽 사용 5%·보통 사용 12% (2025-12 검토판, 2026-12-12 확인)</li>
+      <li>MSD 매뉴얼 일반인용(한국어) — 「월경 주기」: 황체기 약 14일 (2026-12-12 확인)</li>
+      <li>MSD 매뉴얼 일반인용(한국어) — 「임신 검사 및 분만 예정일」: 마지막 월경 첫날부터 280일(40주), 예정일 전 3주~후 2주 정상 (2026-12-12 확인)</li>
+      <li>Wilcox AJ 외, “The timing of the ‘fertile window’ in the menstrual cycle”, BMJ 2000;321:1259 — 가임기는 배란 5일 전 ~ 배란일의 6일 (2026-12-12 확인)</li>
+    </ul>
+    <p>마지막 확인: 2026-12-12</p>
+  </section>
+</main>
+<script src="../assets/common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

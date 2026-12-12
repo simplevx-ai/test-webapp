@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전기요금 계산기 (2026년) - 주택용 누진제·kWh별 요금 | 쉬운 생활 계산기</title>
+<meta name="description" content="한 달 전기 사용량(kWh)만 넣으면 주택용 전기요금을 바로 계산합니다. 누진 3단계, 여름철 구간, 기후환경요금·연료비조정요금·부가세·전력기금까지 2026년 한전 기준.">
+<link rel="canonical" href="https://simplevx-ai.github.io/easy-calc/electricity/">
+<meta property="og:title" content="전기요금 계산기 (2026년 한전 주택용 기준)">
+<meta property="og:description" content="kWh만 넣으면 누진 단계별 전기요금과 청구금액을 바로 보여 줍니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simplevx-ai.github.io/easy-calc/electricity/">
+<meta property="og:image" content="https://simplevx-ai.github.io/easy-calc/icons/icon-512.png">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../assets/common.css">
+<style>
+  .quick { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .quick .chip { font-size: 14.5px; padding: 6px 12px; }
+  #bigSub { color: #334155; font-size: 15px; margin-top: 4px; }
+  td.ind { padding-left: 18px; color: var(--muted); font-size: 14px; }
+  #tip { margin: 10px 0 0; font-weight: 700; color: var(--main2); font-size: 15.5px; }
+  .t caption { text-align: left; font-weight: 800; padding: 6px 0; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"전기요금 누진제 구간은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"주택용 저압은 7·8월이 아닌 달에 200kWh까지 1단계, 201~400kWh 2단계, 400kWh 초과 3단계입니다. 7·8월에는 300kWh까지 1단계, 301~450kWh 2단계, 450kWh 초과 3단계로 구간이 넓어집니다."}},
+ {"@type":"Question","name":"300kWh 쓰면 전기요금이 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 4분기 단가로 봄·가을(그 밖의 달)에는 약 57,760원, 7·8월에는 약 46,320원입니다. 복지할인 등은 빠진 금액입니다."}},
+ {"@type":"Question","name":"기후환경요금과 연료비조정요금은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"기후환경요금은 신재생에너지·탄소배출 비용으로 kWh당 9원입니다. 연료비조정요금은 연료값에 따라 분기마다 정해지며 2026년 4분기는 kWh당 +5원입니다."}},
+ {"@type":"Question","name":"고지서 금액과 다른 이유는?","acceptedAnswer":{"@type":"Answer","text":"검침일이 달 중간이면 두 달 단가가 나눠 붙고, 복지·대가족 할인, TV 수신료, 아파트 공용전기 등이 더해지거나 빠지기 때문입니다. 아파트 단지 계약이나 주택용 고압은 단가가 다릅니다."}}
+]}
+</script>
+</head>
+<body data-tool="electricity">
+<main>
+  <h1>💡 전기요금 계산기</h1>
+  <p class="lead">한 달에 쓴 전기(kWh)만 넣으면 전기요금이 얼마인지 바로 알려 드려요. 한전 주택용 저압 요금, 2026년 4분기 단가 기준.</p>
+
+  <section class="card">
+    <label class="f" for="kwh">한 달 사용량 <span class="hint">고지서·한전ON 앱의 '사용량'</span></label>
+    <div class="unit"><input type="number" id="kwh" inputmode="numeric" min="0" placeholder="예: 300"><span>kWh</span></div>
+    <div class="quick">
+      <button type="button" class="chip" data-kwh="200">200</button>
+      <button type="button" class="chip" data-kwh="300">300</button>
+      <button type="button" class="chip" data-kwh="400">400</button>
+      <button type="button" class="chip" data-kwh="500">500</button>
+    </div>
+
+    <label class="f">어느 달인가요?</label>
+    <div class="seg" id="season">
+      <button type="button" data-v="other">봄·가을</button>
+      <button type="button" data-v="summer">여름 (7·8월)</button>
+      <button type="button" data-v="winter">겨울 (12·1·2월)</button>
+    </div>
+
+    <button class="btn" id="go">계산하기</button>
+
+    <div class="result hide" id="out" data-share>
+      <div class="label">예상 청구금액</div>
+      <div class="big" id="big">-</div>
+      <div id="bigSub"></div>
+      <p id="tip"></p>
+      <table class="t"><tbody id="rows"></tbody></table>
+      <p class="note">참고용 계산이에요. 복지·대가족 할인, TV 수신료, 검침일이 걸친 두 달 나눔 계산은 빠져 있어요.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2026년 주택용(저압) 전기요금표</h2>
+    <table class="t">
+      <caption>7·8월이 아닌 달</caption>
+      <thead><tr><th>사용량</th><th class="n">기본요금</th><th class="n">kWh당</th></tr></thead>
+      <tbody>
+        <tr><td>200kWh 이하</td><td class="n">910원</td><td class="n">120.0원</td></tr>
+        <tr><td>201~400kWh</td><td class="n">1,600원</td><td class="n">214.6원</td></tr>
+        <tr><td>400kWh 초과</td><td class="n">7,300원</td><td class="n">307.3원</td></tr>
+      </tbody>
+    </table>
+    <table class="t" style="margin-top:14px">
+      <caption>여름철 (7월 1일 ~ 8월 31일)</caption>
+      <thead><tr><th>사용량</th><th class="n">기본요금</th><th class="n">kWh당</th></tr></thead>
+      <tbody>
+        <tr><td>300kWh 이하</td><td class="n">910원</td><td class="n">120.0원</td></tr>
+        <tr><td>301~450kWh</td><td class="n">1,600원</td><td class="n">214.6원</td></tr>
+        <tr><td>450kWh 초과</td><td class="n">7,300원</td><td class="n">307.3원</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>여름(7·8월)·겨울(12·1·2월)에 <b>1,000kWh를 넘게</b> 쓰면 넘는 부분은 kWh당 <b>736.2원</b> (슈퍼유저 요금)</li>
+      <li>기후환경요금 kWh당 <b>9.0원</b>, 연료비조정요금 kWh당 <b>+5원</b> (2026년 4분기)</li>
+      <li>부가가치세 <b>10%</b>, 전력산업기반기금 <b>2.7%</b> (2025년 7월부터 3.2% → 2.7%)</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>계산 방법</h2>
+    <ol>
+      <li><b>기본요금</b>: 한 달 사용량이 속한 단계의 금액 하나만 붙어요.</li>
+      <li><b>전력량요금</b>: 단계마다 나눠서 계산해요. 예를 들어 봄·가을 250kWh면 200kWh는 120원, 나머지 50kWh는 214.6원.</li>
+      <li><b>기후환경요금</b>(kWh × 9원)과 <b>연료비조정요금</b>(kWh × 5원)을 더하면 <b>전기요금계</b>예요.</li>
+      <li>전기요금계에 <b>부가세 10%</b>(원 미만 반올림)와 <b>전력기금 2.7%</b>(10원 미만 버림)를 더하고, 합계의 10원 미만을 버리면 <b>청구금액</b>이에요.</li>
+    </ol>
+    <h3>계산 예시</h3>
+    <ul>
+      <li><b>봄·가을 250kWh</b>: 기본 1,600 + 전력량 34,730 + 기후 2,250 + 연료 1,250 = 39,830원 → 부가세 3,983 + 기금 1,070 → <b>44,880원</b></li>
+      <li><b>여름 300kWh</b>: 아직 1단계라 기본 910 + 36,000 + 2,700 + 1,500 = 41,110원 → <b>46,320원</b> (같은 300kWh라도 봄·가을엔 약 57,760원)</li>
+      <li><b>봄·가을 500kWh</b>: 3단계, 기본 7,300 + 전력량 97,650 + 기후 4,500 + 연료 2,500 = 111,950원 → <b>126,160원</b></li>
+    </ul>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>전기요금 누진제 구간은 어떻게 되나요?</summary><p>7·8월이 아닌 달은 200kWh까지 1단계, 201~400kWh 2단계, 400kWh 초과 3단계예요. 7·8월에는 300kWh까지 1단계, 301~450kWh 2단계, 450kWh 초과 3단계로 넓어져요.</p></details>
+    <details><summary>300kWh 쓰면 전기요금이 얼마인가요?</summary><p>2026년 4분기 단가로 봄·가을에는 <b>약 57,760원</b>, 7·8월에는 <b>약 46,320원</b>이에요. 할인은 빠진 금액이에요.</p></details>
+    <details><summary>기후환경요금과 연료비조정요금은 무엇인가요?</summary><p>기후환경요금은 신재생에너지·탄소배출 비용으로 kWh당 9원이에요. 연료비조정요금은 연료값에 따라 분기마다 정하는데, 2026년 4분기는 kWh당 +5원이에요.</p></details>
+    <details><summary>필수사용량 보장공제(200kWh 이하 할인)는 없나요?</summary><p>일반 가구 할인은 2022년 7월에 없어졌어요. 취약계층 할인은 따로 있으니 한전에 문의하세요.</p></details>
+    <details><summary>고지서 금액과 다른 이유는?</summary><p>검침일이 달 중간이면 두 달 단가가 나눠 붙고, 복지·대가족 할인, TV 수신료, 아파트 공용전기 등이 더해지거나 빠지기 때문이에요. 아파트 단지 계약이나 주택용 고압은 단가가 달라요.</p></details>
+  </section>
+
+  <section class="card src">
+    <h2>기준과 출처</h2>
+    <ul>
+      <li>한국전력 사이버지점 — 주택용 전력(저압) 전기요금표: 기본요금·전력량요금·여름철 구간·슈퍼유저 736.2원 (2023.5.16 이후 단가, 2026-12-12 확인)</li>
+      <li>한국전력 사이버지점 자주하는 질문 — 청구금액 계산 순서와 끝수 처리 (부가세 원 미만 반올림, 기금·청구금액 10원 미만 버림)</li>
+      <li>2026년 4분기 연료비조정단가 kWh당 +5원 유지, 기본·전력량·기후환경요금 동결 — 한국전력 발표(2026.9.21) 보도 (SBS Biz 등)</li>
+      <li>기후환경요금 9.0원/kWh — 2023.1.1 조정 이후 유지</li>
+      <li>전력산업기반기금 2.7% — 「전기사업법 시행령」 제36조, 2025.7.1 시행 (3.7% → 3.2% → 2.7%)</li>
+      <li>필수사용량 보장공제 일반 가구 폐지 — 2022.7.1 (2020.12 요금체계 개편안)</li>
+    </ul>
+    <p>마지막 확인: 2026-12-12. 분기마다 연료비조정요금이 바뀔 수 있어요.</p>
+  </section>
+</main>
+<script src="../assets/common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

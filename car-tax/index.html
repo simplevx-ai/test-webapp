@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>자동차세 계산기 (2026년) - 배기량·연식·연납 할인 | 쉬운 생활 계산기</title>
+<meta name="description" content="배기량(cc)과 최초 등록일만 넣으면 자동차세와 지방교육세를 바로 계산합니다. 차령 경감(최대 50%), 전기차 13만 원, 6월·12월 나눠 낼 금액, 1월 연납 할인까지 2026년 기준.">
+<link rel="canonical" href="https://simplevx-ai.github.io/easy-calc/car-tax/">
+<meta property="og:title" content="자동차세 계산기 (2026년) - 연납 할인까지">
+<meta property="og:description" content="cc와 연식만 넣으면 6월·12월 자동차세, 1월 연납하면 얼마 아끼는지 바로 보여 줍니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simplevx-ai.github.io/easy-calc/car-tax/">
+<meta property="og:image" content="https://simplevx-ai.github.io/easy-calc/icons/icon-512.png">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../assets/common.css">
+<style>
+  .quick { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .quick .chip { font-size: 14.5px; padding: 6px 12px; }
+  #bigSub { color: #334155; font-size: 15px; margin-top: 4px; }
+  #preBox { background: #fff; border-radius: 12px; padding: 12px; margin-top: 12px; border: 2px solid #bbf7d0; }
+  #preBox .big2 { font-size: 24px; font-weight: 900; color: var(--good); }
+  #preBox p { margin: 6px 0 0; font-size: 15px; }
+  #preBox .warn { color: var(--mid); font-weight: 700; }
+  small { color: var(--muted); font-weight: 400; font-size: 14px; }
+  .t caption { text-align: left; font-weight: 800; padding: 6px 0; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"자동차세는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"비영업용 승용차는 배기량(cc) × cc당 세액입니다. 1,000cc 이하 80원, 1,600cc 이하 140원, 1,600cc 초과 200원입니다. 차령 3년부터 해마다 5%씩 최대 50%까지 줄어들고, 자동차세의 30%가 지방교육세로 붙습니다."}},
+ {"@type":"Question","name":"2026년 자동차세 연납 할인율은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 연납 공제율은 5%입니다. 다만 낸 달의 다음 달부터 연말까지 몫에만 공제되므로 1월에 내면 실제로는 연세액의 약 4.57%, 3월 약 3.76%, 6월 2.5%, 9월 1.25%가 줄어듭니다."}},
+ {"@type":"Question","name":"전기차 자동차세는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"전기차는 배기량이 없어 비영업용 기준 연 10만 원에 지방교육세 3만 원을 더해 13만 원입니다. 연세액이 10만 원 이하라 6월에 한 번에 냅니다."}},
+ {"@type":"Question","name":"자동차세는 언제 내나요?","acceptedAnswer":{"@type":"Answer","text":"6월(1기분, 6월 16~30일)과 12월(2기분, 12월 16~31일) 두 번 냅니다. 연세액이 10만 원 이하면 6월에 한 번에 냅니다. 1월·3월·6월·9월에 미리 내면 연납 공제를 받습니다."}}
+]}
+</script>
+</head>
+<body data-tool="car-tax">
+<main>
+  <h1>🚗 자동차세 계산기</h1>
+  <p class="lead">배기량과 처음 등록한 날만 넣으면 올해 자동차세가 얼마인지, 미리 내면(연납) 얼마 아끼는지 알려 드려요. 개인 승용차(비영업용) 기준, 2026년 세율.</p>
+
+  <section class="card">
+    <label class="f">차 종류</label>
+    <div class="seg" id="type">
+      <button type="button" data-v="gas" class="on">휘발유·경유·LPG·하이브리드</button>
+      <button type="button" data-v="ev">전기차·수소차</button>
+    </div>
+
+    <div id="gasBox">
+      <label class="f" for="cc">배기량 <span class="hint">자동차등록증 '배기량' 칸</span></label>
+      <div class="unit"><input type="number" id="cc" inputmode="numeric" min="1" placeholder="예: 1998"><span>cc</span></div>
+      <div class="quick">
+        <button type="button" class="chip" data-cc="998">경차 998</button>
+        <button type="button" class="chip" data-cc="1598">1,598</button>
+        <button type="button" class="chip" data-cc="1999">1,999</button>
+        <button type="button" class="chip" data-cc="2497">2,497</button>
+        <button type="button" class="chip" data-cc="3342">3,342</button>
+      </div>
+      <label class="f">처음 등록한 날 <span class="hint">자동차등록증 '최초등록일'</span></label>
+      <div class="row2">
+        <select id="regY" aria-label="최초 등록 연도"></select>
+        <select id="regM" aria-label="최초 등록 월"></select>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label class="f" for="year">세금 연도</label>
+        <select id="year"></select>
+      </div>
+      <div>
+        <label class="f" for="prepay">연납</label>
+        <select id="prepay">
+          <option value="none">안 함</option>
+          <option value="jan" selected>1월에 연납</option>
+          <option value="mar">3월에 연납</option>
+          <option value="jun">6월에 연납</option>
+          <option value="sep">9월에 연납</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn" id="go">계산하기</button>
+
+    <div class="result hide" id="out" data-share>
+      <div class="label">1년 자동차세 (지방교육세 포함)</div>
+      <div class="big" id="big">-</div>
+      <div id="bigSub"></div>
+      <table class="t"><tbody id="rows"></tbody></table>
+      <div id="preBox" class="hide"></div>
+      <p class="note">참고용 계산이에요. 10원 미만은 버렸어요. 올해 새로 사거나 판 차는 날짜만큼 나눠(일할) 계산돼서 달라요. 시·군 조례로 세율이 다를 수 있으니 고지서·위택스(wetax.go.kr)로 확인하세요.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2026년 자동차세 기준</h2>
+    <table class="t">
+      <caption>비영업용 승용차 (개인 자가용)</caption>
+      <thead><tr><th>배기량</th><th class="n">cc당 세액</th><th class="n">예시</th></tr></thead>
+      <tbody>
+        <tr><td>1,000cc 이하</td><td class="n">80원</td><td class="n">998cc → 79,840원</td></tr>
+        <tr><td>1,600cc 이하</td><td class="n">140원</td><td class="n">1,598cc → 223,720원</td></tr>
+        <tr><td>1,600cc 초과</td><td class="n">200원</td><td class="n">1,999cc → 399,800원</td></tr>
+        <tr><td>전기·수소차 (그 밖의 승용)</td><td class="n">정액</td><td class="n">100,000원</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><b>지방교육세</b>: 자동차세의 30%</li>
+      <li><b>차령 경감</b>: 차령 3년부터 해마다 5%씩, 12년 이상은 50% (배기량 있는 승용차)</li>
+      <li><b>나눠 내기</b>: 6월(1기분)·12월(2기분)에 반씩. 연세액 10만 원 이하는 6월에 한 번에</li>
+      <li><b>연납 공제 5%</b> (2026년): 1월 16~31일, 3월·6월·9월 16~말일에 신청·납부</li>
+    </ul>
+    <table class="t" style="margin-top:10px">
+      <caption>차령별 경감</caption>
+      <thead><tr><th>차령</th><th class="n">경감</th><th>차령</th><th class="n">경감</th></tr></thead>
+      <tbody>
+        <tr><td>1~2년</td><td class="n">0%</td><td>8년</td><td class="n">30%</td></tr>
+        <tr><td>3년</td><td class="n">5%</td><td>9년</td><td class="n">35%</td></tr>
+        <tr><td>4년</td><td class="n">10%</td><td>10년</td><td class="n">40%</td></tr>
+        <tr><td>5년</td><td class="n">15%</td><td>11년</td><td class="n">45%</td></tr>
+        <tr><td>6년</td><td class="n">20%</td><td>12년 이상</td><td class="n">50%</td></tr>
+        <tr><td>7년</td><td class="n">25%</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>계산 방법</h2>
+    <ol>
+      <li><b>연세액</b> = 배기량 × cc당 세액 (전기차는 10만 원)</li>
+      <li><b>차령</b>: 처음 등록한 달이 1~6월이면 "세금 연도 − 등록 연도 + 1". 7~12월이면 6월분은 1년 적게, 12월분은 +1로 셈해요.</li>
+      <li>6월분·12월분 각각 = 연세액 ÷ 2 × (1 − 경감률)</li>
+      <li>각각에 <b>지방교육세 30%</b>를 더해요.</li>
+      <li><b>연납</b>: 낸 달의 다음 달 1일부터 12월 31일까지 몫의 5%를 빼 줘요. 그래서 1월에 내면 실제로는 약 4.57% 줄어요.</li>
+    </ol>
+    <h3>계산 예시</h3>
+    <ul>
+      <li><b>1,998cc, 2025년 3월 등록</b> (2026년 차령 2년): 1,998 × 200 = 399,600원 → 6월·12월 각각 199,800 + 교육세 59,940 = <b>259,740원</b>, 1년 <b>519,480원</b>. 1월 연납하면 <b>495,720원</b> (23,760원 아낌)</li>
+      <li><b>1,598cc, 2020년 5월 등록</b> (차령 7년, 25% 경감): 223,720 ÷ 2 × 0.75 = 83,890원 + 교육세 25,160원 → 6월·12월 각각 <b>109,050원</b></li>
+      <li><b>전기차</b>: 100,000 + 30,000 = <b>130,000원</b>, 6월에 한 번에. 1월 연납하면 약 124,040원</li>
+    </ul>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>자동차세는 어떻게 계산하나요?</summary><p>개인 승용차는 배기량(cc) × cc당 세액이에요. 1,000cc 이하 80원, 1,600cc 이하 140원, 1,600cc 초과 200원. 차령 3년부터 해마다 5%씩 최대 50%까지 줄고, 자동차세의 30%가 지방교육세로 붙어요.</p></details>
+    <details><summary>2026년 자동차세 연납 할인율은 얼마인가요?</summary><p>2026년 연납 공제율은 <b>5%</b>예요. 다만 낸 달의 다음 달부터 연말까지 몫에만 공제돼서, 1월에 내면 실제로는 연세액의 <b>약 4.57%</b>, 3월 약 3.76%, 6월 2.5%, 9월 1.25%가 줄어요.</p></details>
+    <details><summary>전기차 자동차세는 얼마인가요?</summary><p>비영업용 기준 연 10만 원 + 지방교육세 3만 원 = <b>13만 원</b>이에요. 연세액이 10만 원 이하라 6월에 한 번에 내요.</p></details>
+    <details><summary>자동차세는 언제 내나요?</summary><p>6월(1기분, 6월 16~30일)과 12월(2기분, 12월 16~31일) 두 번 내요. 1월·3월·6월·9월에 미리 내면 연납 공제를 받아요. 위택스나 스마트위택스 앱에서 신청할 수 있어요.</p></details>
+    <details><summary>차를 중간에 팔면요?</summary><p>판 날까지 날짜만큼 나눠(일할) 계산해요. 연납했다면 남은 기간 몫은 돌려받거나 산 사람에게 넘길 수 있어요. 자세한 건 위택스나 시·군·구청에 확인하세요.</p></details>
+  </section>
+
+  <section class="card src">
+    <h2>기준과 출처</h2>
+    <ul>
+      <li>「지방세법」 제127조(cc당 세액·그 밖의 승용 10만 원·차령 경감), 제128조(납기·10만 원 이하 일괄·연납 공제), 제151조(지방교육세 30%)</li>
+      <li>「지방세법 시행령」 제122조 — 차령 계산식 (1~6월 / 7~12월 기산일)</li>
+      <li>여수시 「2026 알아두면 유익한 지방세 안내」 — 세율표·차령 계산·10만 원 이하 6월 일괄·납기 (2026-12-12 확인)</li>
+      <li>행정안전부 보도자료 「자동차세 연납 2월 4일 마감, 5% 공제 혜택 챙기세요!」(2026.1.29), 「자동차세 납부 기한 7월 3일로 연장」(2026.6) — "다음 달 1일부터 연말까지의 세액 중 5% 공제" (2026-12-12 확인)</li>
+      <li>2027년 연납 공제율은 아직 발표 전이에요. 2027년을 고르면 5%로 가정해 계산하고 화면에 표시해요.</li>
+    </ul>
+    <p>마지막 확인: 2026-12-12</p>
+  </section>
+</main>
+<script src="../assets/common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사진 배경 지우기 - 무료 배경 제거, 사진 안 올리고 내 폰에서 | 쉬운 생활 계산기</title>
+<meta name="description" content="사진 배경을 무료로 지워 투명 PNG로 저장하세요. 흰 배경·색 배경도 됩니다. 사진을 서버에 올리지 않고 내 휴대폰·컴퓨터 안에서만 처리하는 배경제거 도구.">
+<link rel="canonical" href="https://simplevx-ai.github.io/easy-calc/bg-remove/">
+<meta property="og:title" content="사진 배경 지우기 - 무료 배경제거">
+<meta property="og:description" content="사진을 올리지 않고 내 기기 안에서 배경을 지워 투명 PNG로 저장해요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simplevx-ai.github.io/easy-calc/bg-remove/">
+<meta property="og:image" content="https://simplevx-ai.github.io/easy-calc/icons/icon-512.png">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../assets/common.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"사진이 서버에 올라가나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 배경을 지우는 프로그램(AI 모델)을 내 기기로 받아서 사진은 휴대폰이나 컴퓨터 안에서만 처리합니다. 사진 파일은 어디에도 보내지 않습니다."}},
+ {"@type":"Question","name":"처음에 왜 오래 걸리나요?","acceptedAnswer":{"@type":"Answer","text":"처음 한 번은 배경 지우기 프로그램(약 50MB)을 받아야 해서 시간이 걸립니다. 와이파이에서 하시길 권합니다. 받은 프로그램은 브라우저에 저장되어 다음부터는 바로 시작합니다."}},
+ {"@type":"Question","name":"어떤 사진이 잘 되나요?","acceptedAnswer":{"@type":"Answer","text":"사람이나 물건이 또렷하고 배경과 색이 다른 사진이 잘 됩니다. 머리카락, 투명한 유리, 배경과 색이 비슷한 부분은 덜 깔끔할 수 있습니다."}},
+ {"@type":"Question","name":"흰 배경으로도 저장할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 결과 아래에서 투명, 흰색, 색 고르기 중 하나를 누르고 저장하면 그 배경으로 PNG 파일이 저장됩니다."}}
+]}
+</script>
+<style>
+main { word-break: keep-all; overflow-wrap: break-word; }
+.drop { display: block; border: 3px dashed #c7d7fe; border-radius: 16px; padding: 26px 14px; text-align: center; background: var(--soft); cursor: pointer; }
+.drop.over { border-color: var(--main); background: #e0e9ff; }
+.drop .ic { font-size: 44px; }
+.drop b { display: block; font-size: 20px; color: var(--main2); margin-top: 6px; }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.priv { background: #ecfdf5; color: #065f46; border-radius: 12px; padding: 10px 12px; font-size: 14.5px; margin-top: 12px; font-weight: 700; }
+.pic { border-radius: 12px; overflow: hidden; background: #f1f5f9; margin-top: 10px; text-align: center; }
+.pic canvas { display: block; max-width: 100%; height: auto; max-height: 60vh; margin: 0 auto; }
+.checker { background-color: #fff; background-image: linear-gradient(45deg, #e2e8f0 25%, transparent 25%), linear-gradient(-45deg, #e2e8f0 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e2e8f0 75%), linear-gradient(-45deg, transparent 75%, #e2e8f0 75%); background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0; }
+#size { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+.status { margin-top: 12px; }
+.status p { margin: 0 0 6px; font-weight: 700; }
+.track { height: 12px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.track i { display: block; height: 100%; width: 0; background: var(--main); border-radius: 99px; transition: width .2s; }
+.track.busy i { background: linear-gradient(90deg, #93b4fb 0%, var(--main) 50%, #93b4fb 100%); background-size: 200% 100%; animation: flow 1.2s linear infinite; }
+@keyframes flow { from { background-position: 200% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .track.busy i { animation: none; } .track i { transition: none; } }
+.err { background: #fef2f2; color: #991b1b; border-radius: 12px; padding: 12px; margin-top: 12px; font-size: 15.5px; }
+#swatch { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 1px solid #94a3b8; vertical-align: -3px; background: #fff; }
+.colorin { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.btn:disabled { opacity: .55; }
+</style>
+</head>
+<body data-tool="bg-remove">
+<main>
+  <h1>🖼️ 사진 배경 지우기</h1>
+  <p class="lead">사진을 고르고 버튼 한 번이면 배경이 지워져요. 투명 PNG, 흰 배경, 원하는 색 배경으로 저장할 수 있어요.</p>
+
+  <section class="card">
+    <label class="drop" id="drop">
+      <span class="ic">📷</span>
+      <b>사진 고르기</b>
+      <span class="hint">눌러서 사진을 고르거나, 컴퓨터에서는 여기로 끌어다 놓으세요</span>
+      <input type="file" id="file" accept="image/*">
+    </label>
+    <p class="priv">🔒 사진은 이 기기 밖으로 나가지 않아요. 서버에 올리지 않고 내 휴대폰·컴퓨터 안에서만 처리해요.</p>
+    <div id="err" class="err hide" role="alert"></div>
+  </section>
+
+  <section class="card hide" id="inCard">
+    <h2>고른 사진</h2>
+    <div class="pic"><canvas id="preview" width="10" height="10"></canvas></div>
+    <p id="size"></p>
+    <button class="btn" id="run">✂️ 배경 지우기</button>
+    <div class="status hide" id="status" aria-live="polite">
+      <p id="statusText">준비 중…</p>
+      <div class="track"><i id="statusBar"></i></div>
+    </div>
+    <p class="hint" style="margin:10px 0 0">처음 한 번은 배경 지우기 프로그램 약 50MB를 받아요 (와이파이 권장). 다음부터는 저장된 것을 써서 바로 시작해요.</p>
+  </section>
+
+  <section class="card hide" id="outCard">
+    <h2>배경 지운 사진</h2>
+    <div class="pic checker"><canvas id="result" width="10" height="10"></canvas></div>
+    <label class="f">배경</label>
+    <div class="seg" id="bgs">
+      <button type="button" class="chip on" data-bg="none">투명</button>
+      <button type="button" class="chip" data-bg="white">흰색</button>
+      <button type="button" class="chip" data-bg="color"><span id="swatch"></span> 색 고르기</button>
+    </div>
+    <input type="color" id="color" class="colorin" value="#ffffff" aria-label="배경 색 고르기">
+    <button class="btn" id="save">💾 PNG로 저장</button>
+    <button class="btn sub" id="retry">다른 사진 하기</button>
+  </section>
+
+  <section class="card">
+    <h2>배경 지우는 방법</h2>
+    <ol>
+      <li><b>사진 고르기</b>를 눌러 앨범이나 카메라에서 사진을 골라요.</li>
+      <li><b>배경 지우기</b>를 눌러요. 처음에는 프로그램을 받느라 조금 기다려요.</li>
+      <li>결과에서 배경을 <b>투명·흰색·색</b> 중에 골라요. 투명은 바둑판 무늬로 보여요.</li>
+      <li><b>PNG로 저장</b>을 누르면 사진첩(다운로드 폴더)에 저장돼요.</li>
+    </ol>
+    <h3>이럴 때 쓰면 좋아요</h3>
+    <ul>
+      <li>중고 거래·쇼핑몰에 올릴 물건 사진을 깔끔한 흰 배경으로</li>
+      <li>증명사진 느낌의 단색 배경 프로필 사진</li>
+      <li>카드뉴스·포스터에 넣을 사람·물건 오려 내기</li>
+    </ul>
+    <h3>잘 되는 사진, 잘 안 되는 사진</h3>
+    <p>사람이나 물건이 또렷하고 배경과 색이 다르면 잘 돼요. 머리카락 끝, 투명한 유리, 배경과 색이 비슷한 부분은 덜 깔끔할 수 있어요. 이 프로그램은 특히 사람 사진에 맞춰 학습된 모델이라 물건 사진은 결과가 들쭉날쭉할 수 있어요. 아주 큰 사진은 느린 휴대폰을 위해 긴 쪽 1600px(메모리가 적은 기기는 1280px) 안으로 줄여서 처리해요.</p>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>사진이 서버에 올라가나요?</summary><p>아니요. 배경을 지우는 프로그램(AI 모델)을 내 기기로 받아서, 사진은 휴대폰이나 컴퓨터 안에서만 처리해요. 사진 파일은 어디에도 보내지 않아요.</p></details>
+    <details><summary>처음에 왜 오래 걸리나요?</summary><p>처음 한 번은 배경 지우기 프로그램(모델 약 44MB + 실행 파일 약 5MB)을 받아야 해서 시간이 걸려요. 와이파이에서 하시길 권해요. 받은 프로그램은 브라우저에 저장돼서 다음부터는 바로 시작해요.</p></details>
+    <details><summary>어떤 사진이 잘 되나요?</summary><p>사람이나 물건이 또렷하고 배경과 색이 다른 사진이 잘 돼요. 머리카락, 투명한 유리, 배경과 색이 비슷한 부분은 덜 깔끔할 수 있어요.</p></details>
+    <details><summary>흰 배경으로도 저장할 수 있나요?</summary><p>네. 결과 아래에서 투명, 흰색, 색 고르기 중 하나를 누르고 저장하면 그 배경으로 PNG 파일이 저장돼요.</p></details>
+    <details><summary>아이폰 사진(HEIC)이 안 열려요.</summary><p>브라우저에 따라 HEIC 사진을 못 여는 경우가 있어요. 사진 앱에서 '복사'하거나 설정 &gt; 카메라 &gt; 포맷에서 '높은 호환성'을 고르면 JPG로 찍혀요.</p></details>
+  </section>
+
+  <section class="card src">
+    <h2>쓰는 프로그램과 라이선스</h2>
+    <ul>
+      <li>Transformers.js 3.8.1 (Hugging Face) — Apache License 2.0, jsDelivr CDN에서 받음</li>
+      <li>배경 지우기 모델: onnx-community/ormbg-ONNX (원본 schirrmacher/ormbg, "Open Remove Background Model") 8비트 모델 약 44MB — Apache License 2.0, Hugging Face에서 받음</li>
+      <li>실행 엔진: ONNX Runtime Web (MIT License, Transformers.js에 포함)</li>
+      <li>세 가지 모두 상업적 사용과 웹사이트 배포를 허락하는 오픈 소스 라이선스예요.</li>
+    </ul>
+    <p>마지막 확인: 2026-12-12</p>
+  </section>
+</main>
+<script src="../assets/common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

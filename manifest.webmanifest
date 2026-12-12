@@ -1,0 +1,17 @@
+{
+  "id": "./?app=easy-calc",
+  "name": "쉬운 생활 계산기",
+  "short_name": "생활 계산기",
+  "description": "연봉 실수령액·퇴직금·대출 이자·평수·디데이·글자수 세기 등 생활 계산기 30개를 한곳에",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d4ed8",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

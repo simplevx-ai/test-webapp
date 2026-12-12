@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 제목: 검색어를 앞에, 60자 안 -->
+<title>퇴직금 계산기 (2026년 기준) - 쉬운 생활 계산기</title>
+<!-- 설명: 무엇을 계산하는지 + 기준 연도, 120자 안 -->
+<meta name="description" content="입사일·퇴사일·월급만 넣으면 퇴직금을 바로 계산합니다. 2026년 고용노동부 계산 방식, 계산 예시와 자주 묻는 질문까지.">
+<link rel="canonical" href="https://simplevx-ai.github.io/easy-calc/severance/">
+<meta property="og:title" content="퇴직금 계산기 (2026년 기준)">
+<meta property="og:description" content="입사일·퇴사일·월급만 넣으면 퇴직금을 바로 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simplevx-ai.github.io/easy-calc/severance/">
+<meta property="og:image" content="https://simplevx-ai.github.io/easy-calc/icons/icon-512.png">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../assets/common.css">
+<!-- 자주 묻는 질문은 검색 결과에 잘 보이게 FAQPage 로 -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"질문 1","acceptedAnswer":{"@type":"Answer","text":"답 1"}},
+ {"@type":"Question","name":"질문 2","acceptedAnswer":{"@type":"Answer","text":"답 2"}}
+]}
+</script>
+</head>
+<body data-tool="severance">
+<main>
+  <h1>💰 퇴직금 계산기</h1>
+  <p class="lead">한 줄 설명. 기준: 2026년.</p>
+
+  <section class="card">
+    <label class="f">입력 이름 <span class="hint">도움말</span></label>
+    <div class="unit"><input type="text" id="pay" data-money placeholder="예: 3,000,000"><span>원</span></div>
+    <button class="btn" id="go">계산하기</button>
+    <div class="result hide" id="out" data-share>
+      <div class="label">결과 이름</div>
+      <div class="big" id="big">-</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>계산 방법</h2>
+    <p>공식과 단계 설명 (쉬운 말).</p>
+    <h3>계산 예시</h3>
+    <p>예시 1~3개, 실제 숫자.</p>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>질문 1</summary><p>답 1</p></details>
+    <details><summary>질문 2</summary><p>답 2</p></details>
+  </section>
+
+  <section class="card src">
+    <h2>기준과 출처</h2>
+    <ul><li>기관 이름 — 자료 이름 (확인한 날짜)</li></ul>
+    <p>마지막 확인: 2026-12-12</p>
+  </section>
+</main>
+<script src="../assets/common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

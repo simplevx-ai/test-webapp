@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대출 이자 계산기 - 원리금균등·원금균등·만기일시 비교 | 쉬운 생활 계산기</title>
+<meta name="description" content="원금·연이율·기간만 넣으면 월 납입금과 총이자를 바로 계산합니다. 원리금균등·원금균등·만기일시 3가지 비교, 거치기간, 회차별 상환표까지.">
+<link rel="canonical" href="https://simplevx-ai.github.io/easy-calc/loan/">
+<meta property="og:title" content="대출 이자 계산기 - 월 납입금·총이자 바로 계산">
+<meta property="og:description" content="원리금균등·원금균등·만기일시 3가지 방식을 한 번에 비교하고 회차별 상환표까지 봅니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simplevx-ai.github.io/easy-calc/loan/">
+<meta property="og:image" content="https://simplevx-ai.github.io/easy-calc/icons/icon-512.png">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../assets/common.css">
+<style>
+  .sum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .sum div { background: #fff; border-radius: 12px; padding: 10px 12px; }
+  .sum b { display: block; font-size: 19px; }
+  .sub { margin-top: 6px; font-size: 15px; color: #334155; }
+  .quick { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .quick .chip { font-size: 14px; padding: 6px 12px; }
+  .ko { color: var(--main); font-weight: 700; font-size: 15px; min-height: 1.4em; margin-top: 4px; }
+  tr.me td { background: #e0e9ff; font-weight: 800; }
+  tr.gr td { color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  #sch td { font-size: 14.5px; padding: 8px 4px; }
+  .scroll th { font-size: 14px; padding: 8px 4px; white-space: nowrap; }
+  #cmp td:first-child { white-space: nowrap; }
+  small { color: var(--muted); font-weight: 400; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"원리금균등과 원금균등 중 어느 쪽이 이자가 적나요?","acceptedAnswer":{"@type":"Answer","text":"같은 금리·기간이면 원금균등이 총이자가 더 적습니다. 원금을 처음부터 빨리 줄이기 때문입니다. 대신 처음 몇 달 납입금이 원리금균등보다 큽니다."}},
+ {"@type":"Question","name":"거치기간이 뭔가요?","acceptedAnswer":{"@type":"Answer","text":"원금은 갚지 않고 이자만 내는 기간입니다. 거치기간 동안 원금이 줄지 않으므로 전체 이자는 늘어납니다."}},
+ {"@type":"Question","name":"만기일시상환은 언제 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"매달 이자만 내고 만기에 원금을 한꺼번에 갚는 방식입니다. 전세자금대출이나 짧은 기간 대출에 많이 쓰입니다. 매달 부담은 가장 작지만 총이자는 가장 많습니다."}},
+ {"@type":"Question","name":"은행 앱 금액과 조금 다른 이유는?","acceptedAnswer":{"@type":"Answer","text":"은행마다 이자를 날짜(일 단위)로 계산하거나 원 단위 끝수를 다르게 처리합니다. 이 계산기는 한 달을 1/12년으로 보고 원 단위에서 반올림합니다. 정확한 금액은 대출 약정서와 은행 안내를 확인하세요."}}
+]}
+</script>
+</head>
+<body data-tool="loan">
+<main>
+  <h1>🏦 대출 이자 계산기</h1>
+  <p class="lead">빌린 돈·연이율·기간을 넣으면 한 달에 얼마씩 내는지, 이자가 모두 얼마인지 바로 보여 드려요. 3가지 갚는 방식을 한 번에 비교해요.</p>
+
+  <section class="card">
+    <label class="f" for="amt">빌린 돈 (원금)</label>
+    <div class="unit"><input type="text" id="amt" data-money placeholder="예: 100,000,000" autocomplete="off"><span>원</span></div>
+    <div class="ko" id="amtKo"></div>
+    <div class="quick">
+      <button type="button" class="chip" data-add="10000000">+1천만</button>
+      <button type="button" class="chip" data-add="50000000">+5천만</button>
+      <button type="button" class="chip" data-add="100000000">+1억</button>
+    </div>
+
+    <label class="f" for="rate">연이율 <span class="hint">1년 금리, 예: 4.5</span></label>
+    <div class="unit"><input type="number" id="rate" inputmode="decimal" step="0.01" min="0" placeholder="예: 4.5"><span>%</span></div>
+
+    <label class="f" for="term">갚는 기간</label>
+    <div class="row2">
+      <div class="unit"><input type="number" id="term" inputmode="numeric" min="1" placeholder="예: 30"><span id="termUnit">개월</span></div>
+      <div class="seg" id="unit"><button type="button" data-v="m" class="on">개월</button><button type="button" data-v="y">년</button></div>
+    </div>
+
+    <label class="f">갚는 방식</label>
+    <div class="seg" id="method">
+      <button type="button" data-v="equal" class="on">원리금균등</button>
+      <button type="button" data-v="principal">원금균등</button>
+      <button type="button" data-v="bullet">만기일시</button>
+    </div>
+
+    <div id="graceBox">
+      <label class="f" for="grace">거치기간 <span class="hint">이자만 내는 기간, 없으면 비워 두세요</span></label>
+      <div class="unit"><input type="number" id="grace" inputmode="numeric" min="0" placeholder="0"><span>개월</span></div>
+    </div>
+
+    <button class="btn" id="go">계산하기</button>
+
+    <div class="result hide" id="out" data-share>
+      <div class="label" id="bigLabel">월 납입금</div>
+      <div class="big" id="big">-</div>
+      <div class="sub" id="sub"></div>
+      <div class="sum">
+        <div><span class="label">총이자</span><b id="tInt">-</b></div>
+        <div><span class="label">갚을 돈 모두 (원금+이자)</span><b id="tAll">-</b></div>
+      </div>
+
+      <h3>3가지 방식 비교</h3>
+      <table class="t">
+        <thead><tr><th>방식</th><th class="n">첫 달 낼 돈</th><th class="n">총이자</th></tr></thead>
+        <tbody id="cmp"></tbody>
+      </table>
+      <p class="sub" id="cmpNote"></p>
+
+      <h3>회차별 상환표</h3>
+      <div class="scroll">
+        <table class="t">
+          <thead><tr><th>회차</th><th class="n">낼 돈</th><th class="n">원금</th><th class="n">이자</th><th class="n">남은 원금</th></tr></thead>
+          <tbody id="sch"></tbody>
+        </table>
+      </div>
+      <button type="button" class="btn sub hide" id="more">전체 보기</button>
+      <p class="note">참고용 계산이에요. 한 달을 1/12년으로 보고 원 단위에서 반올림했어요. 실제 금액은 은행 약정에 따라 조금 다를 수 있어요.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>계산 방법</h2>
+    <p>먼저 연이율을 12로 나눠 <b>월 이율</b>을 구해요. 연 4.5%면 월 0.375%예요. 그다음 매달 <b>남은 원금 × 월 이율</b>이 그달 이자예요.</p>
+    <ul>
+      <li><b>원리금균등</b>: 매달 같은 금액(원금+이자)을 내요. 월 납입금 = 원금 × 월이율 × (1+월이율)<sup>개월수</sup> ÷ ((1+월이율)<sup>개월수</sup> − 1)</li>
+      <li><b>원금균등</b>: 원금을 개월 수로 똑같이 나눠 갚고, 이자는 남은 원금에 붙어요. 그래서 처음에 많이 내고 갈수록 줄어요.</li>
+      <li><b>만기일시</b>: 매달 이자(원금 × 월 이율)만 내고, 마지막 달에 원금을 한꺼번에 갚아요.</li>
+      <li><b>거치기간</b>이 있으면 그 기간에는 이자만 내고, 남은 기간 동안 고른 방식으로 원금을 갚아요.</li>
+    </ul>
+    <h3>계산 예시</h3>
+    <p><b>예시 1</b> — 1억 원, 연 4.5%, 30년(360개월)</p>
+    <table class="t">
+      <thead><tr><th>방식</th><th class="n">첫 달</th><th class="n">총이자</th></tr></thead>
+      <tbody>
+        <tr><td>원리금균등</td><td class="n">506,685원</td><td class="n">약 8,241만 원</td></tr>
+        <tr><td>원금균등</td><td class="n">652,778원</td><td class="n">약 6,769만 원</td></tr>
+        <tr><td>만기일시</td><td class="n">375,000원</td><td class="n">1억 3,500만 원</td></tr>
+      </tbody>
+    </table>
+    <p><b>예시 2</b> — 3,000만 원, 연 6%, 3년, 원리금균등 → 매달 <b>912,658원</b>, 총이자 약 <b>286만 원</b>.</p>
+    <p><b>예시 3</b> — 1억 2,000만 원, 연 6%, 2년 중 거치 1년, 원금균등 → 첫 1년은 이자만 매달 <b>60만 원</b>, 그다음 첫 달 <b>1,060만 원</b>. 총이자 <b>1,110만 원</b> (거치가 없으면 390만 원).</p>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>원리금균등과 원금균등 중 어느 쪽이 이자가 적나요?</summary><p>같은 금리·기간이면 <b>원금균등</b>이 총이자가 더 적어요. 원금을 처음부터 빨리 줄이기 때문이에요. 대신 처음 몇 달은 원리금균등보다 많이 내야 해요.</p></details>
+    <details><summary>거치기간이 뭔가요?</summary><p>원금은 갚지 않고 이자만 내는 기간이에요. 그동안 원금이 줄지 않으니 전체 이자는 늘어나요.</p></details>
+    <details><summary>만기일시상환은 언제 쓰나요?</summary><p>매달 이자만 내고 만기에 원금을 한꺼번에 갚는 방식이에요. 전세자금대출이나 짧은 대출에 많이 써요. 매달 부담은 가장 작지만 총이자는 가장 많아요.</p></details>
+    <details><summary>은행 앱 금액과 조금 다른 이유는?</summary><p>은행마다 이자를 날짜(일 단위)로 계산하거나 끝수를 다르게 처리해요. 이 계산기는 한 달을 1/12년으로 보고 원 단위에서 반올림해요. 정확한 금액은 대출 약정서와 은행 안내를 확인하세요.</p></details>
+  </section>
+
+  <section class="card src">
+    <h2>기준과 출처</h2>
+    <ul>
+      <li>상환 방식(원리금균등·원금균등·만기일시)의 일반적인 계산식을 그대로 썼어요. 금리·수수료·중도상환수수료는 은행마다 달라요.</li>
+      <li>대출 상품 비교는 금융감독원 「금융상품 한눈에」(finlife.fss.or.kr)에서 볼 수 있어요.</li>
+    </ul>
+    <p>마지막 확인: 2026-12-12</p>
+  </section>
+</main>
+<script src="../assets/common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

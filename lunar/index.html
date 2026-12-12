@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>음력 양력 변환 계산기 (윤달·간지·띠) - 쉬운 생활 계산기</title>
+<meta name="description" content="음력을 양력으로, 양력을 음력으로 바로 바꿉니다. 1900~2100년, 윤달 포함, 간지(세차)와 띠, 올해·내년 음력 생일 양력 날짜까지. 한국천문연구원 자료와 맞춰 확인.">
+<link rel="canonical" href="https://simplevx-ai.github.io/easy-calc/lunar/">
+<meta property="og:title" content="음력 양력 변환 계산기 (윤달·간지·띠)">
+<meta property="og:description" content="음력↔양력 변환, 윤달, 간지와 띠, 음력 생일 양력 날짜를 바로 확인하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simplevx-ai.github.io/easy-calc/lunar/">
+<meta property="og:image" content="https://simplevx-ai.github.io/easy-calc/icons/icon-512.png">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../assets/common.css">
+<style>
+  .ymd { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
+  .ymd .unit span { font-size: 15px; }
+  .check { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-weight: 700; font-size: 17px; }
+  .check input { width: 26px; height: 26px; }
+  .today { font-weight: 700; color: var(--main2); margin: 0 0 12px; }
+  .result .sub { margin-top: 8px; font-size: 16px; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"윤달 생일은 윤달이 없는 해에 언제 쇠나요?","acceptedAnswer":{"@type":"Answer","text":"윤달은 몇 년에 한 번만 오기 때문에, 윤달이 없는 해에는 같은 번호의 평달 같은 날로 쇠는 경우가 많아요. 이 계산기도 그렇게 보여 드려요. 집안마다 다를 수 있어요."}},
+ {"@type":"Question","name":"음력 30일 생일인데 그 해 그 달이 29일까지면요?","acceptedAnswer":{"@type":"Answer","text":"음력 달은 29일 또는 30일이라 해마다 달라요. 30일이 없는 해에는 그 달 마지막 날(29일)로 보여 드려요. 다음 날(다음 달 1일)로 쇠는 집도 있어요."}},
+ {"@type":"Question","name":"한국 음력과 중국 음력은 같은가요?","acceptedAnswer":{"@type":"Answer","text":"계산 규칙은 같지만 기준 시각이 달라요. 한국은 동경 135도, 중국은 동경 120도 기준이라 1시간 차이가 나고, 초하루가 하루 다른 달이 있어요. 1900~2050년 사이 61번 달랐어요(한국천문연구원 연구). 이 계산기는 한국 기준이에요."}},
+ {"@type":"Question","name":"간지와 띠는 언제 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 음력 설날(음력 1월 1일)에 해가 바뀌는 것으로 계산해요. 사주에서는 입춘을 기준으로 보기도 해서 1~2월생은 다르게 볼 수 있어요."}},
+ {"@type":"Question","name":"2051년 이후 날짜도 정확한가요?","acceptedAnswer":{"@type":"Answer","text":"한국천문연구원 변환 서비스는 2050년까지예요. 2051~2100년은 천문 계산으로 만든 값이라 참고용이에요. 공식 날짜는 해마다 발표되는 월력요항을 확인하세요."}}
+]}
+</script>
+</head>
+<body data-tool="lunar">
+<main>
+  <h1>🌙 음력·양력 변환</h1>
+  <p class="lead">음력↔양력을 바로 바꿔요. 윤달, 간지(세차), 띠, 음력 생일의 양력 날짜까지. 1900~2100년.</p>
+  <p class="today" id="todayLunar"></p>
+
+  <section class="card">
+    <div class="seg" role="tablist">
+      <button type="button" data-tab="s2l" class="on">양력 → 음력</button>
+      <button type="button" data-tab="l2s">음력 → 양력</button>
+      <button type="button" data-tab="bday">음력 생일 찾기</button>
+    </div>
+
+    <div data-pane="s2l">
+      <label class="f" style="margin-top:14px">양력 날짜</label>
+      <div class="ymd">
+        <div class="unit"><input type="number" id="sy" inputmode="numeric" min="1900" max="2101" aria-label="양력 년"><span>년</span></div>
+        <div class="unit"><input type="number" id="sm" inputmode="numeric" min="1" max="12" aria-label="양력 월"><span>월</span></div>
+        <div class="unit"><input type="number" id="sd" inputmode="numeric" min="1" max="31" aria-label="양력 일"><span>일</span></div>
+      </div>
+      <button class="btn" id="go1" type="button">음력으로 바꾸기</button>
+      <div class="result hide" id="out1">
+        <div class="label">음력 날짜</div>
+        <div class="big" id="big1">-</div>
+        <div class="sub" id="sub1"></div>
+      </div>
+    </div>
+
+    <div data-pane="l2s" class="hide">
+      <label class="f" style="margin-top:14px">음력 날짜</label>
+      <div class="ymd">
+        <div class="unit"><input type="number" id="ly" inputmode="numeric" min="1900" max="2100" aria-label="음력 년"><span>년</span></div>
+        <div class="unit"><input type="number" id="lm" inputmode="numeric" min="1" max="12" aria-label="음력 월"><span>월</span></div>
+        <div class="unit"><input type="number" id="ld" inputmode="numeric" min="1" max="30" aria-label="음력 일"><span>일</span></div>
+      </div>
+      <label class="check hide" id="leapWrap"><input type="checkbox" id="lleap"> 윤달이에요</label>
+      <div class="hint" id="leapInfo"></div>
+      <button class="btn" id="go2" type="button">양력으로 바꾸기</button>
+      <div class="result hide" id="out2">
+        <div class="label">양력 날짜</div>
+        <div class="big" id="big2">-</div>
+        <div class="sub" id="sub2"></div>
+      </div>
+    </div>
+
+    <div data-pane="bday" class="hide">
+      <label class="f" style="margin-top:14px">음력 생일 <span class="hint">태어난 해는 몰라도 돼요</span></label>
+      <div class="row2">
+        <div class="unit"><input type="number" id="bm" inputmode="numeric" min="1" max="12" placeholder="예: 3" aria-label="음력 생일 월"><span>월</span></div>
+        <div class="unit"><input type="number" id="bd" inputmode="numeric" min="1" max="30" placeholder="예: 15" aria-label="음력 생일 일"><span>일</span></div>
+      </div>
+      <label class="check"><input type="checkbox" id="bleap"> 윤달 생일이에요</label>
+      <button class="btn" id="go3" type="button">올해·내년 양력 생일 보기</button>
+      <div class="result hide" id="out3">
+        <div class="label">양력으로 보면</div>
+        <div class="big" id="big3">-</div>
+        <div class="sub" id="sub3"></div>
+      </div>
+    </div>
+    <div data-share></div>
+  </section>
+
+  <section class="card">
+    <h2>계산 방법</h2>
+    <p>음력은 <b>달이 해와 같은 방향에 오는 날(합삭, 초하루)</b>에 달이 시작돼요. 그래서 한 달은 29일 또는 30일이에요.</p>
+    <p>12달은 약 354일이라 해(양력)보다 11일쯤 짧아요. 이 차이를 메우려고 <b>2~3년에 한 번 윤달</b>을 넣어요. 동지가 든 달을 11월로 정하고, 다음 11월까지 달이 13개면 처음으로 '중기'(24절기 가운데 12개)가 없는 달을 윤달로 해요.</p>
+    <p>이 계산기는 한국 표준시(동경 135도) 기준으로 계산한 음력 표를 이 기기 안에서 찾아 바꿔요. 인터넷으로 아무것도 보내지 않아요.</p>
+    <h3>계산 예시</h3>
+    <ul>
+      <li>양력 2025년 7월 25일 → 음력 2025년 <b>윤6월</b> 1일 (을사년)</li>
+      <li>음력 2027년 1월 1일(설날) → 양력 2027년 2월 7일 (일)</li>
+      <li>음력 2027년 8월 15일(추석) → 양력 2027년 9월 15일 (수)</li>
+      <li>양력 2026년 12월 12일 → 음력 2026년 11월 4일 (병오년, 말띠 해)</li>
+    </ul>
+    <h3>최근 윤달</h3>
+    <p>2020년 윤4월, 2023년 윤2월, 2025년 윤6월, 2028년 윤5월. 2026년과 2027년은 윤달이 없어요.</p>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>윤달 생일은 윤달이 없는 해에 언제 쇠나요?</summary><p>윤달은 몇 년에 한 번만 오기 때문에, 윤달이 없는 해에는 같은 번호의 평달 같은 날로 쇠는 경우가 많아요. 이 계산기도 그렇게 보여 드려요. 집안마다 다를 수 있어요.</p></details>
+    <details><summary>음력 30일 생일인데 그 해 그 달이 29일까지면요?</summary><p>음력 달은 29일 또는 30일이라 해마다 달라요. 30일이 없는 해에는 그 달 마지막 날(29일)로 보여 드려요. 다음 날(다음 달 1일)로 쇠는 집도 있어요.</p></details>
+    <details><summary>한국 음력과 중국 음력은 같은가요?</summary><p>계산 규칙은 같지만 기준 시각이 달라요. 한국은 동경 135도, 중국은 동경 120도 기준이라 1시간 차이가 나고, 초하루가 하루 다른 달이 있어요. 1900~2050년 사이 61번 달랐어요(한국천문연구원 연구). 이 계산기는 한국 기준이에요.</p></details>
+    <details><summary>간지와 띠는 언제 바뀌나요?</summary><p>이 계산기는 음력 설날(음력 1월 1일)에 해가 바뀌는 것으로 계산해요. 사주에서는 입춘을 기준으로 보기도 해서 1~2월생은 다르게 볼 수 있어요.</p></details>
+    <details><summary>2051년 이후 날짜도 정확한가요?</summary><p>한국천문연구원 변환 서비스는 2050년까지예요. 2051~2100년은 천문 계산으로 만든 값이라 참고용이에요. 공식 날짜는 해마다 발표되는 월력요항을 확인하세요.</p></details>
+  </section>
+
+  <section class="card src">
+    <h2>기준과 출처</h2>
+    <ul>
+      <li>한국천문연구원 천문우주정보 — 달력자료(2021·2023~2028년 음력 초하루) 모든 달 일치 확인 (2026-12-12)</li>
+      <li>박한얼·민병희·안영숙(한국천문연구원), 「한국 음력의 운용과 계산법 연구」, 천문학논총 32권 407~420쪽(2017) — 윤달 정하는 법, 표준자오선 변천, 1900~2050년 한·중 날짜 차이 61건, 2051년 이후 자정 근처 합삭 날짜와 일치 확인 (2026-12-12)</li>
+      <li>우주항공청 — 「2027년 월력요항」 보도자료(2026-06-29): 설날 2월 7일, 추석 9월 15일 (2026-12-12)</li>
+      <li>홍콩천문대 2017년 음력표 — 2017년 음력 2월 1일 = 양력 2월 26일 확인 (2026-12-12)</li>
+    </ul>
+    <p>1911년 이전은 당시 역서 날짜(중국 달력과 같음)를 따랐어요. 2051~2100년은 공식 발표 전 계산값이에요. 중요한 날은 월력요항으로 꼭 확인하세요.</p>
+    <p>마지막 확인: 2026-12-12</p>
+  </section>
+</main>
+<script src="../assets/common.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

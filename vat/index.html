@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>부가세 계산기 - 공급가액·부가세 10%·합계 양방향 계산 | 쉬운 생활 계산기</title>
+<meta name="description" content="공급가액을 넣으면 부가세 10%와 합계를, 합계(부가세 포함)를 넣으면 공급가액과 부가세를 바로 나눠 줍니다. 1원 미만 처리, 간이과세자 기준까지 쉽게 정리.">
+<link rel="canonical" href="https://simplevx-ai.github.io/easy-calc/vat/">
+<meta property="og:title" content="부가세 계산기 - 공급가액·합계 양방향">
+<meta property="og:description" content="공급가액 ↔ 합계, 부가세 10%를 한 번에 계산해요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simplevx-ai.github.io/easy-calc/vat/">
+<meta property="og:image" content="https://simplevx-ai.github.io/easy-calc/icons/icon-512.png">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../assets/common.css">
+<style>
+  .result td.n { white-space: nowrap; }
+  .ko { color: var(--main); font-weight: 700; font-size: 15px; min-height: 1.4em; margin-top: 4px; }
+  tr.sum td { font-weight: 800; border-top: 2px solid #c7d7fe; }
+  .seg.col button { flex: 1 1 100%; text-align: left; border-radius: 12px; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"부가세 포함 금액에서 공급가액은 어떻게 구하나요?","acceptedAnswer":{"@type":"Answer","text":"합계 ÷ 1.1 이 공급가액이고, 합계 ÷ 11 이 부가세입니다. 예를 들어 합계 110만원이면 공급가액 100만원, 부가세 10만원입니다."}},
+ {"@type":"Question","name":"부가세율은 몇 퍼센트인가요?","acceptedAnswer":{"@type":"Answer","text":"부가가치세법 제30조에 따라 10퍼센트입니다. 공급가액에 0.1을 곱하면 부가세, 1.1을 곱하면 합계입니다."}},
+ {"@type":"Question","name":"1원 미만은 어떻게 처리하나요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 부가세의 1원 미만을 버리는 것을 기본으로 하고, 반올림도 고를 수 있습니다. 합계에서 나눌 때는 부가세를 먼저 구하고 공급가액은 합계에서 빼서 구하므로 공급가액 + 부가세가 항상 합계와 같습니다. 프로그램마다 처리 방식이 달라 1원 차이가 날 수 있습니다."}},
+ {"@type":"Question","name":"간이과세자는 부가세를 어떻게 내나요?","acceptedAnswer":{"@type":"Answer","text":"직전 연도 공급대가(부가세 포함 매출)가 1억 400만원 미만인 개인사업자는 간이과세자가 될 수 있고, 공급대가 × 업종별 부가가치율 × 10%를 냅니다. 한 해 공급대가가 4,800만원 미만이면 납부의무가 면제됩니다."}}
+]}
+</script>
+</head>
+<body data-tool="vat">
+<main>
+  <h1>🧮 부가세 계산기</h1>
+  <p class="lead">공급가액 ↔ 합계, <b>부가세 10%</b>를 한 번에 계산해요. 견적서·세금계산서 쓸 때 바로 쓰세요.</p>
+
+  <section class="card">
+    <label class="f">무엇을 알고 있나요?</label>
+    <div class="seg col" id="dir">
+      <button type="button" class="on" data-v="supply">공급가액을 알아요 → 부가세·합계 구하기</button>
+      <button type="button" data-v="total">합계(부가세 포함)를 알아요 → 공급가액·부가세 나누기</button>
+    </div>
+
+    <label class="f" for="amt" id="amtLabel">공급가액 (부가세 빼기 전 금액)</label>
+    <div class="unit"><input type="text" id="amt" data-money placeholder="예: 1,000,000" autocomplete="off"><span>원</span></div>
+    <div class="ko" id="amtKo"></div>
+
+    <label class="f">1원 미만 끝수</label>
+    <div class="seg" id="how"><button type="button" class="on" data-v="floor">버림</button><button type="button" data-v="round">반올림</button></div>
+
+    <button class="btn" id="go">계산하기</button>
+
+    <div class="result hide" id="out" data-share>
+      <div class="label" id="bigLabel">합계 (부가세 포함)</div>
+      <div class="big" id="big">-</div>
+      <table class="t"><tbody id="detail"></tbody></table>
+      <button type="button" class="btn sub" id="copyBtn">📋 결과 복사</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>계산 방법</h2>
+    <ul>
+      <li><b>공급가액 → 합계</b>: 부가세 = 공급가액 × 10%, 합계 = 공급가액 + 부가세</li>
+      <li><b>합계 → 공급가액</b>: 부가세 = 합계 ÷ 11, 공급가액 = 합계 − 부가세 (= 합계 ÷ 1.1)</li>
+    </ul>
+    <p class="hint">부가세의 1원 미만은 기본으로 버려요. 공급가액은 합계에서 빼서 구해서, 두 금액을 더하면 항상 합계와 딱 맞아요.</p>
+    <h3>계산 예시</h3>
+    <p><b>① 공급가액 1,000,000원</b> → 부가세 100,000원, 합계 <b>1,100,000원</b></p>
+    <p><b>② 합계 55,000원</b> → 공급가액 <b>50,000원</b>, 부가세 5,000원</p>
+    <p><b>③ 합계 10,000원</b> → 10,000 ÷ 11 = 909.09… → 부가세 909원, 공급가액 <b>9,091원</b></p>
+  </section>
+
+  <section class="card">
+    <h2>간이과세자라면</h2>
+    <ul>
+      <li>직전 연도 공급대가(부가세 포함 매출)가 <b>1억 400만원 미만</b>인 개인사업자는 간이과세자가 될 수 있어요. 업종·지역에 따라 안 되는 경우도 있어요.</li>
+      <li>간이과세자가 내는 세금 = <b>공급대가 × 업종별 부가가치율 × 10%</b>예요. 업종별 부가가치율은 부가가치세법 시행령 제111조 표를 보세요.</li>
+      <li>한 해(과세기간) 공급대가가 <b>4,800만원 미만</b>이면 부가세 납부의무가 면제돼요.</li>
+    </ul>
+    <p class="hint">위 계산기는 일반과세자 10% 기준이에요.</p>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>부가세 포함 금액에서 공급가액은 어떻게 구하나요?</summary><p>합계 ÷ 1.1이 공급가액, 합계 ÷ 11이 부가세예요. 합계 110만원이면 공급가액 100만원, 부가세 10만원이에요.</p></details>
+    <details><summary>부가세율은 몇 퍼센트인가요?</summary><p>10퍼센트예요(부가가치세법 제30조). 공급가액 × 0.1 = 부가세, 공급가액 × 1.1 = 합계예요.</p></details>
+    <details><summary>1원 미만은 어떻게 처리하나요?</summary><p>이 계산기는 부가세의 1원 미만을 버리는 게 기본이고, 반올림도 고를 수 있어요. 회계 프로그램마다 방식이 달라 1원 차이가 날 수 있으니 거래처와 맞춰 쓰세요.</p></details>
+    <details><summary>간이과세자는 부가세를 어떻게 내나요?</summary><p>공급대가 × 업종별 부가가치율 × 10%를 내요. 한 해 공급대가가 4,800만원 미만이면 납부의무가 면제돼요.</p></details>
+  </section>
+
+  <section class="card src">
+    <h2>기준과 출처</h2>
+    <ul>
+      <li>국가법령정보센터 — 부가가치세법 제30조 (세율 10퍼센트)</li>
+      <li>국가법령정보센터 — 부가가치세법 제61조, 시행령 제109조 (간이과세 기준 1억 400만원)</li>
+      <li>국가법령정보센터 — 부가가치세법 제63조 (간이과세자 납부세액), 제69조 (공급대가 4,800만원 미만 납부의무 면제), 시행령 제111조 (업종별 부가가치율)</li>
+    </ul>
+    <p>마지막 확인: 2026-12-12</p>
+  </section>
+</main>
+<script src="../assets/common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>중개수수료 계산기 (2026년) - 매매·전세·월세 복비 | 쉬운 생활 계산기</title>
+<meta name="description" content="매매·전세·월세 부동산 중개수수료(복비)를 바로 계산합니다. 주택·오피스텔 상한요율과 한도액, 월세 환산보증금(×100, ×70), 부가세까지 2026년 기준.">
+<link rel="canonical" href="https://simplevx-ai.github.io/easy-calc/brokerage/">
+<meta property="og:title" content="중개수수료(복비) 계산기 - 매매·전세·월세">
+<meta property="og:description" content="상한요율·한도액·월세 환산보증금·부가세까지 한 번에 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simplevx-ai.github.io/easy-calc/brokerage/">
+<meta property="og:image" content="https://simplevx-ai.github.io/easy-calc/icons/icon-512.png">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../assets/common.css">
+<style>
+  .ko { color: var(--main); font-weight: 700; font-size: 15px; min-height: 1.4em; margin-top: 4px; }
+  .sum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .sum div { background: #fff; border-radius: 12px; padding: 10px 12px; }
+  .sum b { display: block; font-size: 19px; }
+  #how { margin: 10px 0 0; padding-left: 20px; font-size: 15px; }
+  .ck { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; font-size: 15.5px; }
+  .ck input { width: 22px; height: 22px; flex: none; margin-top: 2px; }
+  .t caption { text-align: left; font-weight: 800; padding: 6px 0; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"월세 중개수수료는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"보증금 + 월세 × 100을 거래금액으로 봅니다. 이 금액이 5천만 원 미만이면 보증금 + 월세 × 70으로 다시 계산합니다. 그 거래금액에 상한요율을 곱하고 한도액을 넘지 않게 합니다."}},
+ {"@type":"Question","name":"중개수수료에 부가세가 붙나요?","acceptedAnswer":{"@type":"Answer","text":"요율표의 중개보수에는 부가가치세가 들어 있지 않고 별도입니다. 일반과세자 중개사무소라면 보통 10%가 더해집니다. 간이과세자는 다를 수 있으니 계약 전에 확인하세요."}},
+ {"@type":"Question","name":"상한요율만큼 꼭 내야 하나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 상한요율은 최대치이고, 그 안에서 중개사와 협의해 정합니다. 한도액이 있는 구간은 한도액을 넘을 수 없습니다."}},
+ {"@type":"Question","name":"오피스텔 중개수수료는 주택과 다른가요?","acceptedAnswer":{"@type":"Answer","text":"전용면적 85㎡ 이하이고 전용 부엌·수세식 화장실·목욕시설을 모두 갖춘 오피스텔은 매매 0.5%, 임대차 0.4%가 상한입니다. 그 밖의 오피스텔과 상가·토지는 0.9% 안에서 협의합니다."}}
+]}
+</script>
+</head>
+<body data-tool="brokerage">
+<main>
+  <h1>🤝 중개수수료 계산기</h1>
+  <p class="lead">부동산 복비가 최대 얼마인지 바로 계산해요. 매매·전세·월세 모두 돼요. 기준: 2026년 현재 요율표.</p>
+
+  <section class="card">
+    <label class="f">거래 종류</label>
+    <div class="seg" id="deal">
+      <button type="button" data-v="sale" class="on">매매</button>
+      <button type="button" data-v="jeonse">전세</button>
+      <button type="button" data-v="monthly">월세</button>
+    </div>
+
+    <label class="f">집 종류</label>
+    <div class="seg" id="prop">
+      <button type="button" data-v="house" class="on">주택·아파트</button>
+      <button type="button" data-v="officetel">오피스텔</button>
+      <button type="button" data-v="other">상가·토지 등</button>
+    </div>
+    <div id="boxOt" class="hide">
+      <label class="ck"><input type="checkbox" id="otOk" checked><span>전용 85㎡ 이하이고, 전용 부엌·수세식 화장실·목욕시설을 모두 갖췄어요</span></label>
+    </div>
+
+    <div id="boxPrice">
+      <label class="f" for="price">매매 가격</label>
+      <div class="unit"><input type="text" id="price" data-money placeholder="예: 500,000,000" autocomplete="off"><span>원</span></div>
+      <div class="ko" id="priceKo"></div>
+    </div>
+    <div id="boxDeposit" class="hide">
+      <label class="f" for="deposit" id="depLabel">보증금</label>
+      <div class="unit"><input type="text" id="deposit" data-money placeholder="예: 10,000,000" autocomplete="off"><span>원</span></div>
+      <div class="ko" id="depositKo"></div>
+    </div>
+    <div id="boxRent" class="hide">
+      <label class="f" for="rent">월세</label>
+      <div class="unit"><input type="text" id="rent" data-money placeholder="예: 500,000" autocomplete="off"><span>원</span></div>
+      <div class="ko" id="rentKo"></div>
+    </div>
+
+    <button class="btn" id="go">계산하기</button>
+
+    <div class="result hide" id="out" data-share>
+      <div class="label">중개수수료 최대 (부가세 빼고)</div>
+      <div class="big" id="big">-</div>
+      <div class="sum">
+        <div><span class="label">부가세 10%</span><b id="vat">-</b></div>
+        <div><span class="label">부가세 넣은 합계</span><b id="total">-</b></div>
+      </div>
+      <ul id="how"></ul>
+      <p class="note">상한(최대) 금액이에요. 실제 수수료는 이 안에서 중개사와 협의해서 정해요. 사는 지역의 시·도 조례 요율표도 꼭 확인하세요.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>주택 중개보수 상한요율표</h2>
+    <table class="t">
+      <caption>매매·교환</caption>
+      <thead><tr><th>거래금액</th><th class="n">상한요율</th><th class="n">한도액</th></tr></thead>
+      <tbody>
+        <tr><td>5천만 원 미만</td><td class="n">0.6%</td><td class="n">25만 원</td></tr>
+        <tr><td>5천만 ~ 2억 미만</td><td class="n">0.5%</td><td class="n">80만 원</td></tr>
+        <tr><td>2억 ~ 9억 미만</td><td class="n">0.4%</td><td class="n">없음</td></tr>
+        <tr><td>9억 ~ 12억 미만</td><td class="n">0.5%</td><td class="n">없음</td></tr>
+        <tr><td>12억 ~ 15억 미만</td><td class="n">0.6%</td><td class="n">없음</td></tr>
+        <tr><td>15억 이상</td><td class="n">0.7%</td><td class="n">없음</td></tr>
+      </tbody>
+    </table>
+    <table class="t" style="margin-top:14px">
+      <caption>전세·월세 (임대차)</caption>
+      <thead><tr><th>거래금액</th><th class="n">상한요율</th><th class="n">한도액</th></tr></thead>
+      <tbody>
+        <tr><td>5천만 원 미만</td><td class="n">0.5%</td><td class="n">20만 원</td></tr>
+        <tr><td>5천만 ~ 1억 미만</td><td class="n">0.4%</td><td class="n">30만 원</td></tr>
+        <tr><td>1억 ~ 6억 미만</td><td class="n">0.3%</td><td class="n">없음</td></tr>
+        <tr><td>6억 ~ 12억 미만</td><td class="n">0.4%</td><td class="n">없음</td></tr>
+        <tr><td>12억 ~ 15억 미만</td><td class="n">0.5%</td><td class="n">없음</td></tr>
+        <tr><td>15억 이상</td><td class="n">0.6%</td><td class="n">없음</td></tr>
+      </tbody>
+    </table>
+    <table class="t" style="margin-top:14px">
+      <caption>오피스텔·그 밖</caption>
+      <thead><tr><th>대상</th><th class="n">상한요율</th></tr></thead>
+      <tbody>
+        <tr><td>오피스텔 (85㎡ 이하·설비 갖춤) 매매</td><td class="n">0.5%</td></tr>
+        <tr><td>오피스텔 (85㎡ 이하·설비 갖춤) 임대차</td><td class="n">0.4%</td></tr>
+        <tr><td>그 밖의 오피스텔, 상가·토지 등</td><td class="n">0.9% 이내 협의</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>계산 방법</h2>
+    <ol>
+      <li><b>거래금액</b>을 정해요. 매매는 매매 가격, 전세는 보증금이에요.</li>
+      <li><b>월세</b>는 보증금 + 월세 × 100이에요. 이 값이 5천만 원 미만이면 보증금 + 월세 × 70으로 다시 계산해요.</li>
+      <li>거래금액 × <b>상한요율</b>을 구하고, <b>한도액</b>이 있으면 그 금액을 넘지 않게 해요.</li>
+      <li>부가세는 별도예요. 일반과세자 중개사무소면 보통 10%가 더해져요.</li>
+    </ol>
+    <h3>계산 예시</h3>
+    <ul>
+      <li>아파트 <b>매매 5억</b>: 5억 × 0.4% = <b>200만 원</b> (부가세 넣으면 220만 원)</li>
+      <li><b>전세 3억</b>: 3억 × 0.3% = <b>90만 원</b></li>
+      <li><b>월세 보증금 1천만 원 / 월 50만 원</b>: 1천만 + 50만 × 100 = 6천만 원 → 6천만 × 0.4% = <b>24만 원</b> (한도 30만 원 안)</li>
+      <li><b>월세 보증금 500만 원 / 월 30만 원</b>: 500만 + 30만 × 100 = 3,500만 원(5천만 미만) → 500만 + 30만 × 70 = 2,600만 원 × 0.5% = <b>13만 원</b></li>
+    </ul>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>월세 중개수수료는 어떻게 계산하나요?</summary><p>보증금 + 월세 × 100을 거래금액으로 봐요. 이 금액이 5천만 원 미만이면 보증금 + 월세 × 70으로 다시 계산해요. 거기에 상한요율을 곱하고, 한도액을 넘지 않게 해요.</p></details>
+    <details><summary>중개수수료에 부가세가 붙나요?</summary><p>요율표 금액에는 부가세가 들어 있지 않아요(별도). 일반과세자 중개사무소라면 보통 10%가 더해져요. 간이과세자는 다를 수 있으니 계약 전에 물어보세요.</p></details>
+    <details><summary>상한요율만큼 꼭 내야 하나요?</summary><p>아니에요. 상한요율은 최대치이고, 그 안에서 중개사와 협의해 정해요. 한도액이 있는 구간은 한도액을 넘을 수 없어요.</p></details>
+    <details><summary>오피스텔 중개수수료는 주택과 다른가요?</summary><p>전용 85㎡ 이하이고 전용 부엌·수세식 화장실·목욕시설을 모두 갖춘 오피스텔은 매매 0.5%, 임대차 0.4%가 상한이에요. 그 밖의 오피스텔과 상가·토지는 0.9% 안에서 협의해요.</p></details>
+    <details><summary>집이 상가 주택(주상복합)이면요?</summary><p>건물 중 주택 면적이 절반 이상이면 주택 요율, 절반 미만이면 주택 외(0.9% 이내) 요율을 써요.</p></details>
+  </section>
+
+  <section class="card src">
+    <h2>기준과 출처</h2>
+    <ul>
+      <li>「공인중개사법 시행규칙」 제20조 (중개보수 한도, 월세 환산 ×100·×70, 주택 면적 1/2 기준)</li>
+      <li>서울특별시 서울부동산정보광장 — 부동산 중개보수 요율표 (주택 2021.12.30 시행, 오피스텔·그 밖 2015.1.6 시행) (2026-12-12 확인)</li>
+      <li>경기부동산포털 — 「경기도 주택 중개보수 등에 관한 조례」 별표1 요율표 (2026-12-12 확인)</li>
+      <li>주택 요율은 시·도 조례로 정해요. 서울·경기 요율표를 기준으로 했으니 다른 지역은 해당 시·도 요율표를 꼭 확인하세요.</li>
+    </ul>
+    <p>마지막 확인: 2026-12-12</p>
+  </section>
+</main>
+<script src="../assets/common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

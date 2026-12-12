@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>날짜 계산기·디데이 계산기 (D-day, 100일, 날짜 더하기) - 쉬운 생활 계산기</title>
+<meta name="description" content="디데이(D-day), 며칠 뒤 날짜, 두 날짜 사이 일수, 100일·1주년 기념일을 한 번에 계산합니다. 설날·추석·수능·크리스마스 바로가기, 윤년과 월말도 정확하게.">
+<link rel="canonical" href="https://simplevx-ai.github.io/easy-calc/dday/">
+<meta property="og:title" content="날짜 계산기·디데이 계산기">
+<meta property="og:description" content="D-day, 날짜 더하기, 두 날짜 사이 일수, 100일·1주년 기념일을 바로 계산하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simplevx-ai.github.io/easy-calc/dday/">
+<meta property="og:image" content="https://simplevx-ai.github.io/easy-calc/icons/icon-512.png">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../assets/common.css">
+<style>
+  .check { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-weight: 700; font-size: 16.5px; }
+  .check input { width: 26px; height: 26px; flex: none; }
+  #quick { margin-top: 8px; }
+  .seg.tabs button { flex: 1 1 45%; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  @media (max-width: 380px) { .row3 { grid-template-columns: 1fr 1fr; } }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"100일은 사귄 날을 포함해서 세나요?","acceptedAnswer":{"@type":"Answer","text":"흔히 사귄 날(아기는 태어난 날)을 1일로 세요. 그래서 100일째 되는 날은 시작일에서 99일 뒤예요. 0일부터 세고 싶으면 '시작일을 1일로 세기'를 끄면 돼요."}},
+ {"@type":"Question","name":"1월 31일에서 한 달 뒤는 언제인가요?","acceptedAnswer":{"@type":"Answer","text":"2월에는 31일이 없어서 2월 마지막 날(평년 28일, 윤년 29일)로 계산해요. 3월 31일의 한 달 전도 2월 마지막 날이에요."}},
+ {"@type":"Question","name":"D-day와 D+는 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"D-숫자는 그날까지 남은 날, D+숫자는 그날부터 지난 날이에요. 그날 당일이 D-Day예요."}},
+ {"@type":"Question","name":"두 날짜 사이 일수에 시작일과 끝일이 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"기본 결과는 끝일에서 시작일을 뺀 날 수예요. 여행이나 행사처럼 양쪽 날을 모두 세려면 '시작일·끝일 모두 포함' 값(1일 더 많음)을 보세요."}}
+]}
+</script>
+</head>
+<body data-tool="dday">
+<main>
+  <h1>📅 날짜·디데이 계산기</h1>
+  <p class="lead">디데이, 며칠 뒤 날짜, 두 날짜 사이, 100일·1주년 기념일을 한곳에서. 윤년·월말까지 맞게 계산해요.</p>
+
+  <section class="card">
+    <div class="seg tabs" role="tablist">
+      <button type="button" data-tab="dday" class="on">디데이</button>
+      <button type="button" data-tab="add">날짜 더하기</button>
+      <button type="button" data-tab="between">두 날짜 사이</button>
+      <button type="button" data-tab="anniv">100일·기념일</button>
+    </div>
+
+    <div data-pane="dday">
+      <label class="f" style="margin-top:14px">바로가기</label>
+      <div class="seg" id="quick"></div>
+      <label class="f" for="d1">날짜</label>
+      <input type="date" id="d1">
+      <label class="f" for="name1">이름 <span class="hint">비워도 돼요</span></label>
+      <input type="text" id="name1" placeholder="예: 여행, 시험" maxlength="30">
+      <label class="check"><input type="checkbox" id="first1"> 지난 날은 그날을 1일째로 세기</label>
+      <button class="btn" id="go1" type="button">디데이 계산</button>
+      <div class="result hide" id="out1"></div>
+    </div>
+
+    <div data-pane="add" class="hide">
+      <label class="f" for="d2" style="margin-top:14px">시작 날짜</label>
+      <input type="date" id="d2">
+      <label class="f">얼마나</label>
+      <div class="row3">
+        <input type="number" id="n2" inputmode="numeric" value="100" aria-label="숫자">
+        <select id="u2" aria-label="단위"><option value="day">일</option><option value="week">주</option><option value="month">개월</option><option value="year">년</option></select>
+        <select id="dir2" aria-label="방향"><option value="after">뒤</option><option value="before">전</option></select>
+      </div>
+      <label class="check"><input type="checkbox" id="first2"> 시작일을 1일째로 세기 <span class="hint">(일·주만)</span></label>
+      <button class="btn" id="go2" type="button">날짜 계산</button>
+      <div class="result hide" id="out2"></div>
+    </div>
+
+    <div data-pane="between" class="hide">
+      <label class="f" for="d3a" style="margin-top:14px">시작 날짜</label><input type="date" id="d3a">
+      <label class="f" for="d3b">끝 날짜</label><input type="date" id="d3b">
+      <button class="btn" id="go3" type="button">사이 날짜 계산</button>
+      <div class="result hide" id="out3"></div>
+    </div>
+
+    <div data-pane="anniv" class="hide">
+      <label class="f" for="d4" style="margin-top:14px">시작한 날 <span class="hint">사귄 날, 아기 태어난 날</span></label>
+      <input type="date" id="d4">
+      <label class="f" for="type4">종류</label>
+      <select id="type4"><option value="love">연애·결혼 기념일</option><option value="baby">아기 (50일·백일·돌)</option></select>
+      <label class="check"><input type="checkbox" id="first4" checked> 시작일을 1일로 세기 <span class="hint">(흔히 쓰는 방식)</span></label>
+      <button class="btn" id="go4" type="button">기념일 보기</button>
+      <div class="result hide" id="out4"></div>
+    </div>
+    <div data-share></div>
+  </section>
+
+  <section class="card">
+    <h2>계산 방법</h2>
+    <p><b>디데이</b>: 목표 날짜에서 오늘을 빼요. 남으면 D-숫자, 지났으면 D+숫자, 같으면 D-Day예요.</p>
+    <p><b>날짜 더하기</b>: 일·주는 달력의 날 수를 그대로 더해요. 개월·년은 같은 날짜로 옮기고, 그 달에 그 날이 없으면 그 달 마지막 날로 맞춰요.</p>
+    <p><b>두 날짜 사이</b>: 끝일에서 시작일을 뺀 날 수예요. 양쪽 날을 모두 세면 1일이 더 많아요.</p>
+    <p><b>기념일</b>: 흔히 시작일을 1일로 세서, 100일은 시작일에서 99일 뒤예요. 주년(돌)은 해마다 같은 날짜예요(2월 29일은 평년에 2월 28일).</p>
+    <h3>계산 예시</h3>
+    <ul>
+      <li>2026년 12월 12일 → 크리스마스(12월 25일)는 <b>D-13</b></li>
+      <li>2026년 12월 12일에서 100일 뒤 → 2027년 3월 22일 (월). 12월 12일을 1일째로 세면 100일째는 3월 21일 (일)</li>
+      <li>2026년 1월 31일에서 1개월 뒤 → 2026년 2월 28일 (토)</li>
+      <li>2026년 1월 1일 ~ 12월 31일 → 364일 차이, 양쪽 포함 365일</li>
+    </ul>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>100일은 사귄 날을 포함해서 세나요?</summary><p>흔히 사귄 날(아기는 태어난 날)을 1일로 세요. 그래서 100일째 되는 날은 시작일에서 99일 뒤예요. 0일부터 세고 싶으면 '시작일을 1일로 세기'를 끄면 돼요.</p></details>
+    <details><summary>1월 31일에서 한 달 뒤는 언제인가요?</summary><p>2월에는 31일이 없어서 2월 마지막 날(평년 28일, 윤년 29일)로 계산해요. 3월 31일의 한 달 전도 2월 마지막 날이에요.</p></details>
+    <details><summary>D-day와 D+는 무엇이 다른가요?</summary><p>D-숫자는 그날까지 남은 날, D+숫자는 그날부터 지난 날이에요. 그날 당일이 D-Day예요.</p></details>
+    <details><summary>두 날짜 사이 일수에 시작일과 끝일이 들어가나요?</summary><p>기본 결과는 끝일에서 시작일을 뺀 날 수예요. 여행이나 행사처럼 양쪽 날을 모두 세려면 '시작일·끝일 모두 포함' 값(1일 더 많음)을 보세요.</p></details>
+  </section>
+
+  <section class="card src">
+    <h2>기준과 출처</h2>
+    <ul>
+      <li>우주항공청 — 「2027년 월력요항」 보도자료(2026-06-29): 2027년 설날 2월 7일, 추석 9월 15일 (2026-12-12 확인)</li>
+      <li>한국천문연구원 달력자료 — 2028년 설날(음력 1월 1일) 1월 27일, 추석 10월 3일 (참고용 자료, 2026-12-12 확인)</li>
+      <li>교육부 발표(2025-06-02, KDI 경제정보센터 정책자료에 실림): 2028학년도 수능 2027년 11월 18일(목) 시행, 성적 통지 12월 10일 (2026-12-12 확인). 자세한 시행 계획은 한국교육과정평가원 발표를 확인하세요.</li>
+    </ul>
+    <p>설날·추석은 이 사이트의 음력 표로 계산해요. 지난 날짜는 바로가기에서 빠져요.</p>
+    <p>마지막 확인: 2026-12-12</p>
+  </section>
+</main>
+<script src="../assets/common.js"></script>
+<script src="../lunar/data.js"></script>
+<script src="../lunar/app.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
