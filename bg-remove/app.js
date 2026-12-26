@@ -68,7 +68,12 @@
         self.postMessage({ type: 'done', w: r.width, h: r.height, buf: d.buffer }, [d.buffer]);
       } catch (err) { loading = null; seg = null; self.postMessage({ type: 'error', msg: String((err && err.message) || err) }); }
     };`;
-  let worker = null;
+  let worker = null, slowT = 0;
+  // 받는 중에 45초 동안 소식이 없으면: 계속 기다리되, 단추를 살려 처음부터 다시 받을 수 있게 한다
+  function watch(on) {
+    clearTimeout(slowT); if (st.stuck) { st.stuck = false; st.busy = true; $('#run').disabled = true; }
+    if (on) slowT = setTimeout(() => { st.stuck = true; st.busy = false; $('#run').disabled = false; $('#statusText').textContent = '인터넷이 느려서 아직 받는 중이에요. 조금 더 기다리거나, 인터넷을 확인하고 [배경 지우기]를 다시 눌러 주세요.'; }, 45000);
+  }
   function getWorker() {
     if (worker) return worker;
     const url = URL.createObjectURL(new Blob([WORKER_SRC], { type: 'text/javascript' }));
@@ -86,7 +91,8 @@
     else { bar.parentElement.classList.remove('busy'); bar.style.width = Math.max(2, Math.min(100, pct)) + '%'; }
   }
   function fail(stage, msg) {
-    st.busy = false; $('#run').disabled = false;
+    watch(false); st.busy = false; $('#run').disabled = false;
+    if (stage === 'load' && worker) { worker.terminate(); worker = null; } // 못 받은 프로그램은 다음에 새로 받는다
     $('#status').classList.add('hide');
     const box = $('#err'); box.classList.remove('hide');
     const offline = navigator.onLine === false;
@@ -100,6 +106,7 @@
 
   function onMsg(e) {
     const m = e.data;
+    watch(m.type === 'progress' || m.s === 'load');
     if (m.type === 'stage') {
       st.stage = m.s;
       if (m.s === 'load') setStatus('배경 지우기 프로그램 준비 중… (처음 한 번만 받아요)', null);
@@ -107,6 +114,7 @@
     } else if (m.type === 'progress') {
       if (m.total > 0) setStatus(`프로그램 받는 중… ${mb(m.loaded)}MB / ${mb(m.total)}MB`, (m.loaded / m.total) * 100);
     } else if (m.type === 'done') {
+      if (st.sent !== st.src) { st.busy = false; $('#run').disabled = false; $('#status').classList.add('hide'); toast('사진이 바뀌었어요. 다시 눌러 주세요'); return; } // 기다리는 사이 다른 사진을 골랐으면 앞 사진 결과는 버린다
       st.cut = new ImageData(new Uint8ClampedArray(m.buf), m.w, m.h);
       st.busy = false; $('#run').disabled = false; $('#status').classList.add('hide');
       $('#outCard').classList.remove('hide');
@@ -138,10 +146,12 @@
 
   function run() {
     if (!st.src || st.busy) return;
+    if (st.stuck) { st.stuck = false; if (worker) worker.terminate(); worker = null; }
     st.busy = true; $('#run').disabled = true; $('#err').classList.add('hide');
     setStatus('준비 중…', null);
     let w;
     try { w = getWorker(); } catch (e) { fail('load', e && e.message); return; }
+    st.sent = st.src;
     const data = st.src.getContext('2d').getImageData(0, 0, st.w, st.h).data;
     const buf = data.buffer.slice(0);
     w.postMessage({ type: 'run', w: st.w, h: st.h, buf }, [buf]);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>테스트웹앱 프로그램 30 - 연봉 실수령액·퇴직금·대출 이자·평수·디데이</title>
-<!-- 비밀번호 화면 --><script src="gate.js"></script><script>window.DANDI_GATE||document.write('<p style="padding:24px;font:16px/1.6 sans-serif">화면을 불러오지 못했어요. 새로고침해 주세요.</p><plaintext hidden>')</script>
+<!-- 비밀번호 화면 --><script src="gate.js"></script><script>window.DANDI_GATE||(function(){var n=9;try{var c=+sessionStorage.getItem('dandi-try')||0;sessionStorage.setItem('dandi-try',c+1);n=c}catch(e){}var a=n<3&&navigator.onLine!==false;if(!a)try{sessionStorage.removeItem('dandi-try')}catch(e){}document.write('<div style="padding:24px;font:18px/1.6 sans-serif;word-break:keep-all">'+(a?'인터넷이 느려요. 다시 불러오고 있어요…':'인터넷이 약해서 화면을 받지 못했어요.<br><button onclick="location.reload()" style="margin-top:12px;min-height:52px;padding:0 22px;border:0;border-radius:12px;background:#0b1f4b;color:#fff;font:inherit;font-weight:700">다시 불러오기</button>')+'</div><plaintext hidden>');if(a)setTimeout(function(){location.reload()},1500*(n+1))})()</script>
 <meta name="description" content="연봉 실수령액, 퇴직금, 실업급여, 대출 이자, 평수, 취득세, 디데이, 만 나이, 글자수 세기, 사다리타기까지 생활 도구 30개. 무료, 설치 없이 바로 계산.">
 <link rel="canonical" href="https://simplevx-ai.github.io/test-webapp/">
 <meta property="og:title" content="테스트웹앱 프로그램 30">
@@ -97,7 +97,7 @@
 <script src="assets/promo.js" data-at="footer" data-pos="before"></script>
 <script src="updater.js"></script>
 <script>
-  const APP_VERSION = '1.0.2';
+  const APP_VERSION = '1.0.3';
   document.getElementById('upd').innerHTML = '<p class="src">버전 v' + APP_VERSION + '</p>' + window.updButton(APP_VERSION);
   const q = document.getElementById('q');
   q.addEventListener('input', () => {
