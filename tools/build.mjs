@@ -57,8 +57,9 @@ const sw = `// 테스트웹앱 프로그램 — 화면 파일을 폰에 저장�
 const CACHE = 'test-webapp-v${ver}';
 const FILES = ['./', ${files.map((f) => `'${f}'`).join(', ')}];
 
+// 화면·js·css 를 하나라도 못 받으면 설치를 멈춘다 → 옛 판을 그대로 쓰고, 다음에 열 때 다시 받는다. 아이콘·자료(json)는 못 받으면 옛 저장본을 옮겨 쓴다.
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((f) => c.add(new Request(f, { cache: 'no-cache' })).catch(() => {})))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((f) => c.add(new Request(f, { cache: 'no-cache' })).catch(async (x) => { if (!/^(icons|manifest|http)|\\.json$/.test(f)) throw x; await caches.match(f).then((r) => r && c.put(f, r)).catch(() => {}); })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('test-webapp-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
